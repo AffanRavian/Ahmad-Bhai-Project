@@ -1,0 +1,40 @@
+name: ali-cooling-center-dev
+
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    environment:
+      SITE_URL: http://localhost:3000
+      SITE_INDEXABLE: "false"
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      MAIL_FROM: website@example.com
+      BOOKING_EMAIL_TO: hello@example.com
+    ports:
+      - "127.0.0.1:3000:3000"
+    init: true
+    depends_on:
+      - mailpit
+    # Compose copies changed files into the container. A bind mount would be simpler, but on
+    # Windows and macOS it often loses file events, which breaks hot reload.
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+        - action: sync
+          path: ./public
+          target: /app/public
+        - action: sync+restart
+          path: ./next.config.ts
+          target: /app/next.config.ts
+        - action: rebuild
+          path: ./package-lock.json
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
+    ports:
+      - "127.0.0.1:8025:8025" # inbox in the browser
+      - "127.0.0.1:1025:1025" # SMTP, for running `npm run dev` outside Docker

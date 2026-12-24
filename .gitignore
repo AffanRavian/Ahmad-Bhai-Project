@@ -1,0 +1,13 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets: only the example file is committed
+.env*
+!.env.example
+
+# Test output
+coverage/
+playwright-report/
+test-results/

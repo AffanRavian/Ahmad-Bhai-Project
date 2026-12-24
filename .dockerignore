@@ -1,0 +1,16 @@
+.git
+.next
+node_modules
+coverage
+playwright-report
+test-results
+next-env.d.ts
+*.tsbuildinfo
+
+# Env files must never reach the image. Next.js copies .env into its standalone output.
+.env*
+
+Dockerfile
+compose*.yaml
+.dockerignore
+README.md

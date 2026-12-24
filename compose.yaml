@@ -1,0 +1,26 @@
+name: ali-cooling-center
+
+services:
+  web:
+    image: ali-cooling-center:latest
+    build:
+      context: .
+      target: runner
+      args:
+        SITE_URL: ${SITE_URL:?Set SITE_URL in .env}
+        SITE_INDEXABLE: ${SITE_INDEXABLE:-false}
+    environment:
+      SMTP_HOST: ${SMTP_HOST:?Set SMTP_HOST in .env}
+      SMTP_PORT: ${SMTP_PORT:?Set SMTP_PORT in .env}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:?Set MAIL_FROM in .env}
+      BOOKING_EMAIL_TO: ${BOOKING_EMAIL_TO:?Set BOOKING_EMAIL_TO in .env}
+    # Localhost only: the HTTPS reverse proxy on the server is the public entrance.
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:3000"
+    init: true
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
