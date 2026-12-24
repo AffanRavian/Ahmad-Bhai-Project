@@ -1,0 +1,33 @@
+# The production image with a test mailbox, for the browser tests. No real email leaves it.
+# docker compose -f compose.yaml -f compose.test.yaml up --build -d
+name: ali-cooling-center-test
+
+services:
+  web: &web
+    image: ali-cooling-center:test
+    environment: &environment
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_SECURE: "false"
+      SMTP_USER: ""
+      SMTP_PASSWORD: ""
+      MAIL_FROM: website@example.com
+      BOOKING_EMAIL_TO: hello@example.com
+      TRUSTED_PROXY_COUNT: "1"
+    depends_on:
+      - mailpit
+
+  # The same site with a mail server that refuses every connection.
+  web-mail-down:
+    <<: *web
+    environment:
+      <<: *environment
+      SMTP_PORT: "1"
+    ports:
+      - "127.0.0.1:8081:3000"
+    init: true
+
+  mailpit:
+    extends:
+      file: compose.dev.yaml
+      service: mailpit

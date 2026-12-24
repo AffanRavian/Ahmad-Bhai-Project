@@ -4,7 +4,7 @@ type EnvSource = Record<string, string | undefined>;
 
 const flag = z.enum(["true", "false"]).transform((value) => value === "true");
 
-/** Read while pages are built, so a change needs a rebuild. */
+/** Fixed when the site is built (see next.config.ts), so a change needs a rebuild. */
 const siteSchema = z.object({
   SITE_URL: z
     .url({ protocol: /^https?$/ })
@@ -13,7 +13,7 @@ const siteSchema = z.object({
 });
 
 /** Read by the running server, so a change only needs a restart. */
-const mailSchema = z
+const serverSchema = z
   .object({
     SMTP_HOST: z.string(),
     SMTP_PORT: z.coerce.number().int().min(1).max(65535),
@@ -22,6 +22,8 @@ const mailSchema = z
     SMTP_PASSWORD: z.string().optional(),
     MAIL_FROM: z.email(),
     BOOKING_EMAIL_TO: z.email(),
+    /** 0 means visitors cannot be told apart. See client-address.ts. */
+    TRUSTED_PROXY_COUNT: z.coerce.number().int().min(0).max(10).default(0),
   })
   .refine((env) => Boolean(env.SMTP_USER) === Boolean(env.SMTP_PASSWORD), {
     path: ["SMTP_USER"],
@@ -43,10 +45,16 @@ function parseEnv<Schema extends z.ZodType>(schema: Schema, source: EnvSource): 
   );
 }
 
-export function readSiteEnv(source: EnvSource = process.env) {
+/** Next.js replaces these two by name during the build, so each has to be written out. */
+const builtIn = () => ({
+  SITE_URL: process.env.SITE_URL,
+  SITE_INDEXABLE: process.env.SITE_INDEXABLE,
+});
+
+export function readSiteEnv(source: EnvSource = builtIn()) {
   return parseEnv(siteSchema, source);
 }
 
-export function readMailEnv(source: EnvSource = process.env) {
-  return parseEnv(mailSchema, source);
+export function readServerEnv(source: EnvSource = process.env) {
+  return parseEnv(serverSchema, source);
 }

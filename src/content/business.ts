@@ -1,6 +1,6 @@
 import type { Fact } from "./types";
 
-type Business = {
+export type Business = {
   name: string;
   city: string;
   yearsOfExperience: string;

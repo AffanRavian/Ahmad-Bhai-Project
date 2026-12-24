@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import type { ComponentType, ReactNode } from "react";
 import { ContactButtons } from "@/components/sections/ContactButtons";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { PageRequest } from "@/components/sections/PageRequest";
 import { QuestionList } from "@/components/sections/QuestionList";
 import { Steps } from "@/components/sections/Steps";
 import { AcInstallationSection } from "@/components/service-pages/AcInstallationSection";
@@ -12,14 +11,19 @@ import { AnnualContractsSection } from "@/components/service-pages/AnnualContrac
 import { FridgeRepairSection } from "@/components/service-pages/FridgeRepairSection";
 import { RelatedServices } from "@/components/service-pages/RelatedServices";
 import { WashingMachineSection } from "@/components/service-pages/WashingMachineSection";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { photos } from "@/content/photos";
 import { servicePages } from "@/content/service-pages";
 import { services } from "@/content/services";
 import type { ServiceSlug } from "@/content/types";
+import { BookingForm } from "@/features/booking/BookingForm";
+import { BookingSection } from "@/features/booking/BookingSection";
+import { pageMetadata } from "@/lib/page-metadata";
 import { findPage } from "@/lib/pages";
 import { findService, servicePath } from "@/lib/services";
+import { serviceJsonLd } from "@/lib/structured-data";
 
 type Layout = {
   /** The part that is unlike any other service page. */
@@ -61,7 +65,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  return isServiceSlug(slug) ? servicePages[slug].meta : {};
+  return isServiceSlug(slug) ? pageMetadata(servicePath(slug)) : {};
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
@@ -74,6 +78,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
   return (
     <>
+      <JsonLd data={serviceJsonLd(slug)} />
       <PageHeader heading={heading} intro={intro} trail={trail} aside={aside}>
         <ContactButtons className="mt-8" />
       </PageHeader>
@@ -93,7 +98,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
         <RelatedServices items={related} />
       </Section>
-      <PageRequest service={slug} />
+      <BookingSection>
+        <BookingForm service={slug} />
+      </BookingSection>
     </>
   );
 }

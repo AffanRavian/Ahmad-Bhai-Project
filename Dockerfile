@@ -24,15 +24,10 @@ RUN --mount=type=cache,target=/app/.next/cache npm run build
 
 FROM ${NODE_IMAGE} AS runner
 WORKDIR /app
-# The same values the pages were built with, so the server and the pages cannot disagree.
-ARG SITE_URL
-ARG SITE_INDEXABLE=false
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     HOSTNAME=0.0.0.0 \
-    PORT=3000 \
-    SITE_URL=${SITE_URL} \
-    SITE_INDEXABLE=${SITE_INDEXABLE}
+    PORT=3000
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public

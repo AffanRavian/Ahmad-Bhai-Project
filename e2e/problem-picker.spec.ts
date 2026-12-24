@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("carries the answers to the request section with the keyboard alone", async ({ page }) => {
+test("carries the answers to the booking form with the keyboard alone", async ({ page }) => {
   await page.goto("/");
   const main = page.getByRole("main");
 
@@ -18,12 +18,10 @@ test("carries the answers to the request section with the keyboard alone", async
 
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
-  const request = main.getByRole("region", { name: "Your repair request" });
+  const request = main.getByRole("region", { name: "Request a repair" });
   await expect(request.getByRole("heading")).toBeFocused();
-  await expect(request.getByRole("definition")).toHaveText(["AC repair", "Leaking water"]);
-
-  await request.getByRole("link", { name: "Change answers" }).press("Enter");
-  await expect(main.getByRole("heading", { name: "What needs fixing?" })).toBeFocused();
+  await expect(request.getByLabel("Service")).toHaveValue("ac-repair");
+  await expect(request.getByLabel("What is the problem?")).toHaveValue("Leaking water");
 });
 
 test("keeps the answers selected when going back", async ({ page }) => {
@@ -42,8 +40,8 @@ test("keeps the answers selected when going back", async ({ page }) => {
     "true",
   );
 
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.getByText("Fridge: Not cooling")).toBeVisible();
 });
 
@@ -59,7 +57,7 @@ test("shows the essentials on a phone without scrolling", async ({ page }) => {
     main.getByRole("heading", { level: 1 }),
     main.getByText("15+ years of experience. All brands."),
     main.getByRole("heading", { name: "What needs fixing?" }),
-    ...(await main.getByRole("button").all()),
+    ...(await main.getByRole("list", { name: "What needs fixing?" }).getByRole("button").all()),
   ]) {
     const box = (await item.boundingBox())!;
     expect(box.y + box.height).toBeLessThanOrEqual(barTop);
@@ -77,19 +75,21 @@ test("fits a 320px window", async ({ page }) => {
   expect(overflow).toBe(0);
 });
 
-test("never shows the end of a breeze band", async ({ page }) => {
+test("never shows the end of a breeze band on the home page", async ({ page }) => {
   await page.goto("/");
   for (const width of [320, 390, 639, 640, 768, 1023, 1024, 1280, 1440, 1920, 2560, 3840]) {
     await page.setViewportSize({ width, height: 900 });
-    const ends = await page.getByTestId("breeze").evaluate((svg) =>
-      [...svg.querySelectorAll("path")].map((path) => {
-        const matrix = path.getScreenCTM()!;
-        const halfStroke = (parseFloat(getComputedStyle(path).strokeWidth) / 2) * matrix.a;
-        const start = path.getPointAtLength(0).matrixTransform(matrix).x + halfStroke;
-        const end =
-          path.getPointAtLength(path.getTotalLength()).matrixTransform(matrix).x - halfStroke;
-        return { start, end };
-      }),
+    const ends = await page.getByTestId("breeze").evaluateAll((bands) =>
+      bands
+        .flatMap((svg) => [...svg.querySelectorAll("path")])
+        .map((path) => {
+          const matrix = path.getScreenCTM()!;
+          const halfStroke = (parseFloat(getComputedStyle(path).strokeWidth) / 2) * matrix.a;
+          const start = path.getPointAtLength(0).matrixTransform(matrix).x + halfStroke;
+          const end =
+            path.getPointAtLength(path.getTotalLength()).matrixTransform(matrix).x - halfStroke;
+          return { start, end };
+        }),
     );
     for (const { start, end } of ends) {
       expect(start, `left end at ${width}px`).toBeLessThanOrEqual(0);

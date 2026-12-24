@@ -1,11 +1,16 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
 import { HomeAreas, HomeExperience } from "@/components/sections/HomeAbout";
 import { HomeQuestions } from "@/components/sections/HomeQuestions";
 import { HomeServices } from "@/components/sections/HomeServices";
 import { HomeSteps } from "@/components/sections/HomeSteps";
 import { Reviews } from "@/components/sections/Reviews";
+import { BookingSection } from "@/features/booking/BookingSection";
 import { PickerProvider } from "@/features/problem-picker/PickerProvider";
-import { PickerRequest } from "@/features/problem-picker/PickerRequest";
+import { PickerBookingForm } from "@/features/problem-picker/PickerBookingForm";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export const metadata: Metadata = pageMetadata("/");
 
 export default function HomePage() {
   return (
@@ -17,7 +22,9 @@ export default function HomePage() {
       <HomeAreas />
       <Reviews />
       <HomeQuestions />
-      <PickerRequest />
+      <BookingSection>
+        <PickerBookingForm />
+      </BookingSection>
     </PickerProvider>
   );
 }

@@ -144,18 +144,3 @@ export const pickerText = {
   back: "Back",
   next: "Next",
 };
-
-/** Temporary: goes away when the booking form is built in Stage 4. */
-export const temporaryRequestText = {
-  notice: "Temporary section",
-  heading: "Your repair request",
-  explanation:
-    "The booking form will go here. For now, this shows what it will start with. Nothing has been sent.",
-  service: "Service",
-  problem: "Problem",
-  serviceEmpty: "Not chosen yet",
-  problemEmpty: "Not answered yet",
-  change: "Change answers",
-  start: "Answer two questions",
-  otherService: "Choose another service",
-};

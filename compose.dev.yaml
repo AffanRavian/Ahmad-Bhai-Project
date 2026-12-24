@@ -12,6 +12,7 @@ services:
       SMTP_PORT: "1025"
       MAIL_FROM: website@example.com
       BOOKING_EMAIL_TO: hello@example.com
+      TRUSTED_PROXY_COUNT: "1"
     ports:
       - "127.0.0.1:3000:3000"
     init: true

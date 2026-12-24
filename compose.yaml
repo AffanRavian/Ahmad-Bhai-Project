@@ -17,6 +17,7 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:?Set MAIL_FROM in .env}
       BOOKING_EMAIL_TO: ${BOOKING_EMAIL_TO:?Set BOOKING_EMAIL_TO in .env}
+      TRUSTED_PROXY_COUNT: ${TRUSTED_PROXY_COUNT:-1}
     # Localhost only: the HTTPS reverse proxy on the server is the public entrance.
     ports:
       - "127.0.0.1:${APP_PORT:-8080}:3000"

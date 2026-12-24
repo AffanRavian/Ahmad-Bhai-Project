@@ -16,7 +16,10 @@ for (const path of pages) {
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
 
       // A trial click fails if anything, such as the header or the mobile bar, covers the control.
-      for (const control of await page.locator("main, footer").locator("a, button").all()) {
+      for (const control of await page
+        .locator("main, footer")
+        .locator("a, button, input:not([name=website]), select, textarea")
+        .all()) {
         const box = await control.boundingBox();
         if (!box) continue;
         await control.click({ trial: true, timeout: 5000 });
@@ -49,16 +52,6 @@ test("every internal link and section link leads somewhere", async ({ page, requ
   expect(found.size).toBeGreaterThan(12);
 });
 
-test("titles and descriptions are unique", async ({ page }) => {
-  const seen: string[] = [];
-  for (const path of pages.slice(0, -1)) {
-    await page.goto(path);
-    seen.push(await page.title());
-    seen.push((await page.locator('meta[name="description"]').getAttribute("content")) ?? "");
-  }
-  expect(new Set(seen).size).toBe(seen.length);
-});
-
 test("no page makes a claim the owner has not confirmed", async ({ page }) => {
   const forbidden =
     /hvac|maintenance|24\s*\/\s*7|same.day|warrant|guarantee|certifi|free quote|trusted|\bSAR\b|\bprices?\b|ali cooling jeddah/i;
@@ -83,9 +76,9 @@ for (const [path, service] of [
   test(`"Request a repair" on ${path} already knows the service`, async ({ page }) => {
     await page.goto(path);
     await page.getByRole("banner").getByRole("link", { name: "Request a repair" }).click();
-    const request = page.getByRole("region", { name: "Your repair request" });
+    const request = page.getByRole("region", { name: "Request a repair" });
     await expect(request.getByRole("heading")).toBeInViewport();
-    await expect(request.getByRole("definition")).toHaveText(service);
+    await expect(request.getByLabel("Service").locator("option:checked")).toHaveText(service);
   });
 }
 

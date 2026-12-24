@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { ContactButtons } from "@/components/sections/ContactButtons";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { PageRequest } from "@/components/sections/PageRequest";
 import { QuestionList } from "@/components/sections/QuestionList";
 import { faqGroups } from "@/content/faqs";
 import { faqPage } from "@/content/pages";
+import { BookingForm } from "@/features/booking/BookingForm";
+import { BookingSection } from "@/features/booking/BookingSection";
 import { findPage } from "@/lib/pages";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = faqPage.meta;
+export const metadata: Metadata = pageMetadata("/faq");
 
 export default function FaqPage() {
   return (
@@ -25,7 +27,9 @@ export default function FaqPage() {
           ))}
         </div>
       </div>
-      <PageRequest />
+      <BookingSection>
+        <BookingForm />
+      </BookingSection>
     </>
   );
 }

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { PageRequest } from "@/components/sections/PageRequest";
 import { privacyPage } from "@/content/pages";
+import { BookingForm } from "@/features/booking/BookingForm";
+import { BookingSection } from "@/features/booking/BookingSection";
 import { findPage } from "@/lib/pages";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = privacyPage.meta;
+export const metadata: Metadata = pageMetadata("/privacy");
 
 export default function PrivacyPage() {
   const { heading, intro, draft, sections } = privacyPage;
@@ -37,7 +39,9 @@ export default function PrivacyPage() {
           </div>
         </div>
       </div>
-      <PageRequest />
+      <BookingSection>
+        <BookingForm />
+      </BookingSection>
     </>
   );
 }

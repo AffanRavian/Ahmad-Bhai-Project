@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { PageRequest } from "@/components/sections/PageRequest";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { notFoundPage } from "@/content/pages";
 import { services } from "@/content/services";
+import { BookingForm } from "@/features/booking/BookingForm";
+import { BookingSection } from "@/features/booking/BookingSection";
 import { servicePath } from "@/lib/services";
 
 export const metadata: Metadata = { title: notFoundPage.title };
@@ -30,7 +31,9 @@ export default function NotFound() {
           </ul>
         </div>
       </div>
-      <PageRequest />
+      <BookingSection>
+        <BookingForm />
+      </BookingSection>
     </>
   );
 }

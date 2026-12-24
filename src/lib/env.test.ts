@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readMailEnv, readSiteEnv } from "./env";
+import { readServerEnv, readSiteEnv } from "./env";
 
 const mail = {
   SMTP_HOST: "smtp.example.com",
@@ -25,19 +25,25 @@ describe("readSiteEnv", () => {
   });
 });
 
-describe("readMailEnv", () => {
+describe("readServerEnv", () => {
   it("accepts a server without a login and converts the port", () => {
-    const env = readMailEnv({ ...mail, SMTP_USER: "", SMTP_PASSWORD: "" });
+    const env = readServerEnv({ ...mail, SMTP_USER: "", SMTP_PASSWORD: "" });
     expect(env.SMTP_PORT).toBe(587);
     expect(env.SMTP_USER).toBeUndefined();
   });
 
+  it("trusts no proxy unless told to", () => {
+    expect(readServerEnv(mail).TRUSTED_PROXY_COUNT).toBe(0);
+    expect(readServerEnv({ ...mail, TRUSTED_PROXY_COUNT: "1" }).TRUSTED_PROXY_COUNT).toBe(1);
+    expect(() => readServerEnv({ ...mail, TRUSTED_PROXY_COUNT: "all" })).toThrow(/PROXY_COUNT/);
+  });
+
   it("lists every missing variable at once", () => {
-    expect(() => readMailEnv({})).toThrow(/SMTP_HOST[\s\S]*SMTP_PORT[\s\S]*BOOKING_EMAIL_TO/);
+    expect(() => readServerEnv({})).toThrow(/SMTP_HOST[\s\S]*SMTP_PORT[\s\S]*BOOKING_EMAIL_TO/);
   });
 
   it("rejects half a login without printing the secret", () => {
-    const read = () => readMailEnv({ ...mail, SMTP_PASSWORD: "hunter2" });
+    const read = () => readServerEnv({ ...mail, SMTP_PASSWORD: "hunter2" });
     expect(read).toThrow(/together/);
     expect(read).not.toThrow(/hunter2/);
   });

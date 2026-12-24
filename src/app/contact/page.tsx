@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { ContactDetails } from "@/components/sections/ContactDetails";
 import { LocationMap } from "@/components/sections/LocationMap";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { PageRequest } from "@/components/sections/PageRequest";
 import { PlaceholderTag } from "@/components/ui/PlaceholderTag";
 import { business } from "@/content/business";
 import { contactPage } from "@/content/pages";
+import { BookingForm } from "@/features/booking/BookingForm";
+import { BookingSection } from "@/features/booking/BookingSection";
 import { findPage } from "@/lib/pages";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = contactPage.meta;
+export const metadata: Metadata = pageMetadata("/contact");
 
 export default function ContactPage() {
   const { heading, intro, map } = contactPage;
@@ -27,7 +29,9 @@ export default function ContactPage() {
           </section>
         </div>
       </div>
-      <PageRequest />
+      <BookingSection>
+        <BookingForm />
+      </BookingSection>
     </>
   );
 }

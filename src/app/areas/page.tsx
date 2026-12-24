@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { ContactButtons } from "@/components/sections/ContactButtons";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { PageRequest } from "@/components/sections/PageRequest";
 import { Icon } from "@/components/ui/Icon";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { areas } from "@/content/areas";
 import { areasPage } from "@/content/pages";
+import { BookingForm } from "@/features/booking/BookingForm";
+import { BookingSection } from "@/features/booking/BookingSection";
 import { findPage } from "@/lib/pages";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = areasPage.meta;
+export const metadata: Metadata = pageMetadata("/areas");
 
 export default function AreasPage() {
   const { heading, intro, listLabel, address, elsewhere } = areasPage;
@@ -50,7 +52,9 @@ export default function AreasPage() {
           <ContactButtons className="mt-5" />
         </div>
       </Section>
-      <PageRequest />
+      <BookingSection>
+        <BookingForm />
+      </BookingSection>
     </>
   );
 }

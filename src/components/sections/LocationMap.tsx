@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { contactPage } from "@/content/pages";
+import { GOOGLE_MAPS_URL } from "@/lib/security-policy";
 
 /** Nothing is requested from Google until the visitor presses the button. */
 export function LocationMap({ location }: { location: string }) {
@@ -15,7 +16,7 @@ export function LocationMap({ location }: { location: string }) {
       {isShown ? (
         <iframe
           title={`${title} ${location}`}
-          src={`https://www.google.com/maps?q=${encodeURIComponent(location)}&output=embed`}
+          src={`${GOOGLE_MAPS_URL}?q=${encodeURIComponent(location)}&output=embed`}
           referrerPolicy="no-referrer"
           className="size-full"
         />

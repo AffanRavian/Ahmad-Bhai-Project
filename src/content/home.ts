@@ -1,4 +1,11 @@
+import type { PageMeta } from "./types";
+
 export const home = {
+  meta: {
+    title: "AC, fridge and washing machine repair in Jeddah",
+    description:
+      "Repairs for ACs, fridges and washing machines of all brands, AC installation and annual service contracts in Al Faisaliyyah, Ash Shati and Ar Rawdah, Jeddah.",
+  } satisfies PageMeta,
   heading: "AC, fridge and washing machine repair in Jeddah",
   intro: "AC blowing warm air? Tell us what it's doing and we'll arrange a visit.",
   experience: "years of experience",

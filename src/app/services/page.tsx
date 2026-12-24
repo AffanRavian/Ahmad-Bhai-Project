@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { PageRequest } from "@/components/sections/PageRequest";
 import { ServiceRow } from "@/components/sections/ServiceRow";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { servicesPage } from "@/content/pages";
 import { PICKER_HEADING_ID } from "@/lib/anchors";
+import { BookingForm } from "@/features/booking/BookingForm";
+import { BookingSection } from "@/features/booking/BookingSection";
 import { findPage } from "@/lib/pages";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = servicesPage.meta;
+export const metadata: Metadata = pageMetadata("/services");
 
 export default function ServicesPage() {
   const { heading, intro, repairs, planned, notSure } = servicesPage;
@@ -35,7 +37,9 @@ export default function ServicesPage() {
           <ArrowLink href={`/#${PICKER_HEADING_ID}`}>{notSure.link}</ArrowLink>
         </div>
       </Section>
-      <PageRequest />
+      <BookingSection>
+        <BookingForm />
+      </BookingSection>
     </>
   );
 }

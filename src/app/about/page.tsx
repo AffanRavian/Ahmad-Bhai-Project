@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { PageRequest } from "@/components/sections/PageRequest";
 import { Steps } from "@/components/sections/Steps";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { aboutPage } from "@/content/pages";
 import { photos } from "@/content/photos";
 import { repairSteps, repairStepsHeading } from "@/content/repair-steps";
+import { BookingForm } from "@/features/booking/BookingForm";
+import { BookingSection } from "@/features/booking/BookingSection";
 import { findPage } from "@/lib/pages";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = aboutPage.meta;
+export const metadata: Metadata = pageMetadata("/about");
 
 export default function AboutPage() {
   const { heading, intro, factsHeading, facts } = aboutPage;
@@ -41,7 +43,9 @@ export default function AboutPage() {
         <SectionHeading id="process">{repairStepsHeading}</SectionHeading>
         <Steps steps={repairSteps} layout="row" />
       </Section>
-      <PageRequest />
+      <BookingSection>
+        <BookingForm />
+      </BookingSection>
     </>
   );
 }

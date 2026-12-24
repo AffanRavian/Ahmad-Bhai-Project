@@ -13,6 +13,8 @@
   --color-whatsapp: #0f7a4f;
   --color-whatsapp-deep: #0b6340;
   --color-line: #c3d8dd;
+  /* Only for form errors. */
+  --color-error: #a3271f;
   /* Breeze bands: Sea thinned with Mist, palest at the top as in rising air. */
   --color-breeze-1: #b5dae0;
   --color-breeze-2: #86c3cd;

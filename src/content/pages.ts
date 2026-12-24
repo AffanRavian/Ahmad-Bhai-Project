@@ -123,13 +123,13 @@ export const privacyPage = {
       paragraphs: [
         "The form asks for your name, phone number, the service you need, your area and a description of the problem. You can also add a preferred time.",
         "When you press send, the website emails these details to us so that we can contact you and arrange a visit. The website does not keep its own copy of your request.",
-        "To stop spam, the server remembers for a short time which internet address a request came from. It uses this only to limit repeated requests.",
+        "To stop spam, the server remembers the internet address a request came from for up to one hour. So that the same request is not emailed twice, it also keeps a code made from the request for ten minutes. The request cannot be read from the code. Both are kept in memory only.",
       ],
     },
     {
       heading: "If you choose WhatsApp",
       paragraphs: [
-        "After sending a request you can also send the same details on WhatsApp. The website only opens WhatsApp with the message written for you. Nothing is sent until you press send there.",
+        "After you send a request, or if sending fails, a button lets you send the same details on WhatsApp. The website only opens WhatsApp with the message written for you. Nothing is sent until you press send there.",
         "Messages in WhatsApp are handled by WhatsApp under its own privacy policy.",
       ],
     },
@@ -141,7 +141,7 @@ export const privacyPage = {
     },
     {
       heading: "What this site does not do",
-      paragraphs: ["It has no advertising, no visitor tracking and no accounts."],
+      paragraphs: ["It has no advertising, no visitor tracking, no cookies and no accounts."],
     },
     {
       heading: "Asking about your details",
