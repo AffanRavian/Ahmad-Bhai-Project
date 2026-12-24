@@ -6,11 +6,10 @@ const HEADING_ID = "wash-problems";
 
 /** A wash from start to finish, with each fault at the moment it shows. */
 export function WashingMachineSection() {
-  const { heading, intro, detailLabel, items, types } = washProblems;
+  const { heading, detailLabel, items } = washProblems;
   return (
     <Section tone="white" labelledBy={HEADING_ID}>
       <SectionHeading id={HEADING_ID}>{heading}</SectionHeading>
-      <p className="mt-3">{intro}</p>
       <ol className="mt-8 grid lg:mt-14 lg:grid-cols-3">
         {items.map(({ moment, title, text, detail }) => (
           <li
@@ -28,15 +27,6 @@ export function WashingMachineSection() {
           </li>
         ))}
       </ol>
-      <h3 className="mt-14 text-title font-semibold">{types.heading}</h3>
-      <dl className="mt-4 grid gap-4 sm:grid-cols-2">
-        {types.items.map(({ name, text }) => (
-          <div key={name} className="rounded-panel bg-mist p-6">
-            <dt className="text-lead font-semibold">{name}</dt>
-            <dd className="mt-1">{text}</dd>
-          </div>
-        ))}
-      </dl>
     </Section>
   );
 }

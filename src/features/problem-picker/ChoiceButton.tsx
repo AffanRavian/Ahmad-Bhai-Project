@@ -2,15 +2,19 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 
 type ChoiceButtonProps = {
-  layout: "wide" | "tile" | "row";
+  layout: keyof typeof layouts;
   isCurrent: boolean;
   onClick: () => void;
   children: ReactNode;
 };
 
+const tile = "gap-2 p-2.5 text-small leading-tight lg:min-h-36 lg:p-5 lg:text-body";
+
 const layouts = {
   wide: "min-h-20 flex-row-reverse items-center justify-between px-4 py-3 text-lead lg:min-h-36 lg:px-7 lg:text-title",
-  tile: "min-h-28 flex-col items-start justify-between gap-2 p-2.5 text-small leading-tight lg:min-h-36 lg:p-5 lg:text-body",
+  tile: `min-h-28 flex-col items-start justify-between ${tile}`,
+  /** Lies flat on the narrowest phones, where it has a line to itself. */
+  lastTile: `items-center min-[23.5rem]:min-h-28 min-[23.5rem]:flex-col min-[23.5rem]:items-start min-[23.5rem]:justify-between ${tile}`,
   row: "min-h-13 items-center px-4 py-2.5 lg:min-h-14",
 };
 

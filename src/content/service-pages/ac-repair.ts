@@ -13,16 +13,12 @@ export const acRepair: ServicePage = {
     heading: "What happens next",
     steps: [
       {
-        title: "Describe the air, the water or the sound",
+        title: "Tell us what the AC is doing",
         text: "Pick the closest sign above and say which room the unit is in. If a noise comes and goes, record it on your phone.",
       },
       {
-        title: "The technician looks at the unit",
-        text: "The visit is to the room where the AC is fitted, so mention it if the unit is high up or hard to reach.",
-      },
-      {
-        title: "Your AC is repaired",
-        text: "The work is on the weak cooling, leak, noise or starting problem you called about.",
+        title: "The technician comes to repair it",
+        text: "Tell us beforehand if the unit is high up or hard to reach.",
       },
     ],
   },

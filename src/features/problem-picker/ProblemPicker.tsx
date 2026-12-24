@@ -5,7 +5,7 @@ import { ApplianceDrawing } from "@/components/ui/ApplianceDrawing";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Icon } from "@/components/ui/Icon";
-import { appliances, pickerText } from "@/content/problem-picker";
+import { appliances, pickerText, type Appliance } from "@/content/problem-picker";
 import { site } from "@/content/site";
 import { PICKER_HEADING_ID, REQUEST_HEADING_ID } from "@/lib/anchors";
 import { ChoiceButton } from "./ChoiceButton";
@@ -14,8 +14,16 @@ import { usePicker } from "./PickerProvider";
 import { StepProgress } from "./StepProgress";
 
 const PROGRESS_ID = "picker-progress";
-/** Cooling is the heart of the business, so its choice is the largest. */
-const MAIN_APPLIANCE = "ac";
+/**
+ * Cooling is the heart of the business, so its choice is the largest. The narrowest phones have
+ * room for two tiles beside each other, so there the last one gets its own line.
+ */
+const choices: Record<Appliance["id"], { layout: "wide" | "tile" | "lastTile"; place?: string }> = {
+  ac: { layout: "wide", place: "col-span-full" },
+  fridge: { layout: "tile" },
+  "washing-machine": { layout: "tile" },
+  other: { layout: "lastTile", place: "max-[23.5rem]:col-span-full" },
+};
 
 export function ProblemPicker() {
   const { step, appliance, problem, dispatch } = usePicker();
@@ -53,18 +61,18 @@ export function ProblemPicker() {
       {step === 1 && (
         <ul
           aria-labelledby={PICKER_HEADING_ID}
-          className="mt-3 grid grid-cols-3 gap-2.5 lg:mt-6 lg:gap-4"
+          className="mt-3 grid grid-cols-2 gap-2.5 min-[23.5rem]:grid-cols-3 lg:mt-6 lg:gap-4"
         >
           {appliances.map(({ id, label, hint }) => (
-            <li key={id} className={id === MAIN_APPLIANCE ? "col-span-3" : undefined}>
+            <li key={id} className={choices[id].place}>
               <ChoiceButton
-                layout={id === MAIN_APPLIANCE ? "wide" : "tile"}
+                layout={choices[id].layout}
                 isCurrent={id === appliance?.id}
                 onClick={() => dispatch({ type: "chooseAppliance", id })}
               >
                 <ApplianceDrawing
                   name={id}
-                  className={id === MAIN_APPLIANCE ? "h-14 lg:h-26" : undefined}
+                  className={choices[id].layout === "wide" ? "h-14 lg:h-26" : undefined}
                 />
                 <span>
                   {label}

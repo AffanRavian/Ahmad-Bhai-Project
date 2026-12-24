@@ -22,7 +22,7 @@ const serverSchema = z
     SMTP_PASSWORD: z.string().optional(),
     MAIL_FROM: z.email(),
     BOOKING_EMAIL_TO: z.email(),
-    /** 0 means visitors cannot be told apart. See client-address.ts. */
+    /** 0 means visitors cannot be told apart, so only the hourly total limit applies. See client-address.ts. */
     TRUSTED_PROXY_COUNT: z.coerce.number().int().min(0).max(10).default(0),
   })
   .refine((env) => Boolean(env.SMTP_USER) === Boolean(env.SMTP_PASSWORD), {

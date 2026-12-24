@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { pages } from "./pages";
 
-const widths = [360, 768, 1440];
+const widths = [360, 768, 1024, 1440];
 
 for (const path of pages) {
   for (const width of widths) {

@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-test("carries the answers to the booking form with the keyboard alone", async ({ page }) => {
+test("carries the answers to the booking form with the keyboard alone", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName === "webkit", "WebKit on Windows cannot step through links by keyboard");
   await page.goto("/");
   const main = page.getByRole("main");
 

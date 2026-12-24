@@ -5,10 +5,13 @@ import { findMail } from "./mailpit";
 /** A copy of the site whose mail server refuses connections. See compose.test.yaml. */
 const { MAIL_DOWN_URL } = process.env;
 
-/** `address` stands for the visitor's internet address, as the proxy on the server reports it. */
+/**
+ * `address` stands for the visitor's internet address, as the proxy on the server reports it.
+ * 198.18.0.0/15 is reserved for tests, and the site takes it for a public address.
+ */
 const test = base.extend<{ address: string; word: string }>({
   address: async ({}, provide) =>
-    provide(`10.${randomInt(256)}.${randomInt(256)}.${randomInt(256)}`),
+    provide(`198.${18 + randomInt(2)}.${randomInt(256)}.${randomInt(256)}`),
   /** Unique in each test, to find its email. */
   word: async ({}, provide) => provide(`word${randomUUID().replaceAll("-", "")}`),
   extraHTTPHeaders: async ({ address }, provide) => provide({ "X-Forwarded-For": address }),
@@ -222,6 +225,21 @@ test("limits repeated requests, even when the sender fakes earlier addresses", a
   ).toBeFocused();
   await expect(form(page).getByLabel("What is the problem?")).toHaveValue(word);
   expect(await findMail(word)).toHaveLength(5);
+});
+
+test("visitors who cannot be told apart do not use up one small shared limit", async ({
+  request: api,
+  word,
+}) => {
+  const statuses: number[] = [];
+  for (let count = 1; count <= 6; count++) {
+    const response = await api.post("/api/booking", {
+      data: request(`${word} ${count}`),
+      headers: { "X-Forwarded-For": "172.18.0.1" },
+    });
+    statuses.push(response.status());
+  }
+  expect(statuses).toEqual([200, 200, 200, 200, 200, 200]);
 });
 
 test("a filled honeypot sends nothing and never claims success", async ({ page, word }) => {

@@ -16,11 +16,11 @@ export const home = {
 
   services: {
     heading: "What we repair and install",
-    allLink: "Compare all services",
+    allLink: "See all services",
   },
   experienceSection: {
     heading: "years of experience",
-    text: "We repair ACs, fridges and washing machines of all brands.",
+    text: "With ACs, fridges and washing machines of all brands.",
     link: "About us",
   },
   areas: {

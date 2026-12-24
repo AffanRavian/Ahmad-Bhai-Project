@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { Steps } from "@/components/sections/Steps";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { aboutPage } from "@/content/pages";
 import { photos } from "@/content/photos";
-import { repairSteps, repairStepsHeading } from "@/content/repair-steps";
 import { BookingForm } from "@/features/booking/BookingForm";
 import { BookingSection } from "@/features/booking/BookingSection";
 import { findPage } from "@/lib/pages";
@@ -38,10 +36,6 @@ export default function AboutPage() {
             ))}
           </dl>
         </div>
-      </Section>
-      <Section tone="mist" labelledBy="process" className="grid gap-10">
-        <SectionHeading id="process">{repairStepsHeading}</SectionHeading>
-        <Steps steps={repairSteps} layout="row" />
       </Section>
       <BookingSection>
         <BookingForm />

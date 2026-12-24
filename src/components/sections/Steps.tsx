@@ -1,7 +1,7 @@
 import type { Step } from "@/content/types";
 
 const layouts = {
-  row: { list: "gap-x-10 gap-y-8 lg:grid-cols-3", item: "lg:block" },
+  row: { list: "gap-x-10 gap-y-8 md:grid-cols-2", item: "md:block" },
   column: { list: "gap-8", item: "" },
 };
 
@@ -19,7 +19,7 @@ export function Steps({ steps, layout }: StepsProps) {
           >
             {index + 1}
           </span>
-          <div className={layout === "row" ? "lg:mt-4" : ""}>
+          <div className={layout === "row" ? "md:mt-4" : ""}>
             <h3 className="text-lead font-semibold">{title}</h3>
             <p className="mt-1 max-w-[44ch]">{text}</p>
           </div>

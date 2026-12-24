@@ -14,15 +14,11 @@ export const fridgeRepair: ServicePage = {
     steps: [
       {
         title: "Say what is happening to the food",
-        text: "Is it spoiling, freezing, or fine? And is it the fridge, the freezer or both? That says more than a temperature reading.",
+        text: "Is it spoiling, freezing, or fine? And is it the fridge, the freezer or both?",
       },
       {
         title: "The technician comes to your kitchen",
-        text: "Clear the shelf or drawer where you see ice or water, so the technician can get to it.",
-      },
-      {
-        title: "The fridge is repaired",
-        text: "That may mean the cooling, the leak or the rubber seal around the door.",
+        text: "Clear the shelf or drawer where you see ice or water, so the technician can get to it for the repair.",
       },
     ],
   },

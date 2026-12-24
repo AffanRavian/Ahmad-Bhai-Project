@@ -7,14 +7,13 @@ export const annualContracts: ServicePage = {
       "Scheduled visits through the year for the AC units and appliances in your home in Al Faisaliyyah, Ash Shati or Ar Rawdah, Jeddah.",
   },
   heading: "Annual service contracts",
-  intro:
-    "Rather than waiting for a breakdown in August, have visits scheduled through the year for your AC units and appliances.",
+  intro: "One contract for your AC units and appliances, with visits scheduled through the year.",
   process: {
     heading: "Setting one up",
     steps: [
       {
         title: "Count what you have",
-        text: "Walk through the rooms and list each AC unit, then the fridge, washing machine and anything else you want to include.",
+        text: "Walk through the rooms and list each AC unit, then the appliances you want to include.",
       },
       {
         title: "Talk it through with us",
@@ -22,7 +21,7 @@ export const annualContracts: ServicePage = {
       },
       {
         title: "The visits are scheduled",
-        text: "The technician comes at the planned times, without you having to remember to call.",
+        text: "The technician comes at the times planned in the contract.",
       },
     ],
   },
@@ -43,7 +42,7 @@ export const annualContracts: ServicePage = {
   related: [
     { slug: "ac-repair", reason: "If an AC has already stopped cooling" },
     { slug: "fridge-repair", reason: "If the fridge can't wait for a planned visit" },
-    { slug: "washing-machine-repair", reason: "If the laundry is already piling up" },
+    { slug: "washing-machine-repair", reason: "If the washing machine has stopped working" },
   ],
 };
 

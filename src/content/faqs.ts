@@ -9,7 +9,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What if I don't know what is wrong?",
         answer:
-          "That's fine. Tell us what you can see or hear, such as warm air, water on the floor or a new noise. The technician will look for the cause.",
+          "Tell us what you can see or hear, such as warm air, water on the floor or a new noise. The technician will look for the cause.",
       },
       {
         question: "What should I have ready when I call?",
@@ -57,5 +57,5 @@ export const faqGroups: FaqGroup[] = [
   },
 ];
 
-/** The questions people have before a first call, for the home page. */
-export const homeFaqs: Faq[] = faqGroups.flatMap(({ items }) => items[0] ?? []);
+/** For the home page, whose other sections already answer the questions about brands and areas. */
+export const homeFaqs: Faq[] = faqGroups[0]?.items ?? [];

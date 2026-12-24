@@ -2,7 +2,11 @@ import { expect, test } from "@playwright/test";
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-test("the mobile menu works by keyboard and gives focus back on Escape", async ({ page }) => {
+test("the mobile menu works by keyboard and gives focus back on Escape", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName === "webkit", "WebKit on Windows cannot step through links by keyboard");
   await page.goto("/");
   const button = page.getByRole("button", { name: "Menu" });
   const menu = page.getByRole("navigation", { name: "Main menu" });

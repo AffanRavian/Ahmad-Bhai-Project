@@ -10,7 +10,7 @@ export const services: Service[] = [
   {
     slug: "ac-installation",
     name: "AC installation",
-    summary: "Fitting a new AC, whichever type suits your room.",
+    summary: "Fitting a new AC, or a new unit in place of an old one.",
     covers: ["Split units", "Window units", "Ducted units"],
   },
   {

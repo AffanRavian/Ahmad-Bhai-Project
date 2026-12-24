@@ -45,6 +45,6 @@ const htmlCodes: Record<string, string> = {
   "'": "&#39;",
 };
 
-export function escapeHtml(value: string): string {
+function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => htmlCodes[character] ?? character);
 }

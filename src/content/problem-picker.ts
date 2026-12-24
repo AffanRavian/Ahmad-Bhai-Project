@@ -31,13 +31,12 @@ export const appliances: Appliance[] = [
       {
         id: "warm-air",
         label: "Blowing warm or weak air",
-        reply:
-          "Weak cooling is one of the problems we repair. The technician will look for the cause.",
+        reply: "We repair weak cooling. It helps to say whether the air is warm, or cold but weak.",
       },
       {
         id: "leaking",
         label: "Leaking water",
-        reply: "Water leaks are one of the problems we repair. Tell the technician where it drips.",
+        reply: "We repair water leaks. It helps to say where it drips and when it starts.",
       },
       {
         id: "noise",
@@ -47,11 +46,9 @@ export const appliances: Appliance[] = [
       {
         id: "not-starting",
         label: "Not turning on",
-        reply: "We repair units that won't start. The technician will look for the cause.",
+        reply: "We repair units that won't start. It helps to say whether any light comes on.",
       },
-      notSure(
-        "That's fine. Describe what you see or hear, and the technician will take it from there.",
-      ),
+      notSure("Describe what you see or hear, and the technician will look for the cause."),
     ],
   },
   {
@@ -63,14 +60,13 @@ export const appliances: Appliance[] = [
       {
         id: "not-cooling",
         label: "Not cooling",
-        reply:
-          "It helps to say whether the freezer is still cold. The technician will check the rest.",
+        reply: "It helps to say whether the freezer is still cold.",
       },
       {
         id: "over-freezing",
         label: "Freezing everything",
         reply:
-          "Over-freezing is one of the problems we repair. The technician will look for the cause.",
+          "We repair over-freezing. It helps to say whether it is every shelf, or only near the back.",
       },
       {
         id: "leaking",
@@ -80,11 +76,9 @@ export const appliances: Appliance[] = [
       {
         id: "door-seal",
         label: "Door not sealing",
-        reply: "Worn door seals are one of the problems we repair.",
+        reply: "We repair worn door seals. It helps to say which door has the gap.",
       },
-      notSure(
-        "That's fine. Describe what you noticed first, and the technician will take it from there.",
-      ),
+      notSure("Tell us what you noticed first, such as spoiled food or water on the floor."),
     ],
   },
   {
@@ -108,9 +102,7 @@ export const appliances: Appliance[] = [
         label: "Leaking water",
         reply: "It helps to say when it leaks: while filling, washing or emptying.",
       },
-      notSure(
-        "That's fine. Say where in the wash it goes wrong, and the technician will take it from there.",
-      ),
+      notSure("Say where in the wash it goes wrong, and copy any code you see on the display."),
     ],
   },
   {
@@ -131,7 +123,7 @@ export const appliances: Appliance[] = [
         reply:
           "That's our annual service contract: scheduled visits for your AC units and appliances.",
       },
-      notSure("That's fine. Tell us about it in your own words, and we'll say if we can help."),
+      notSure("Tell us about it in your own words, and we'll say if we can help."),
     ],
   },
 ];

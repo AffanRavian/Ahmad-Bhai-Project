@@ -7,8 +7,10 @@ import { findMail, MAILPIT_URL } from "./mailpit.ts";
  * Needs the test copy of the site from compose.test.yaml.
  */
 const [folder = "docs/screenshots"] = process.argv.slice(2);
-const SITE = "http://localhost:8080";
-const SITE_MAIL_DOWN = "http://localhost:8081";
+const {
+  BASE_URL: SITE = "http://localhost:8080",
+  MAIL_DOWN_URL: SITE_MAIL_DOWN = "http://localhost:8081",
+} = process.env;
 const PATH = "/services/ac-repair";
 
 type State = { name: string; site: string; prepare: (page: Page) => Promise<void> };

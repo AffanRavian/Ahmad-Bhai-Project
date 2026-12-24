@@ -16,7 +16,7 @@ export function Reviews() {
       <SectionHeading id={HEADING_ID}>{reviewsText.heading}</SectionHeading>
       <ul className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
         {visible.map((review, index) => (
-          <li key={index} className="border-l-4 border-sun pl-5">
+          <li key={index} className="border-t-2 border-line pt-5">
             {review.isPlaceholder ? (
               <p className="text-small text-ink-soft">
                 {reviewsText.sampleRating}

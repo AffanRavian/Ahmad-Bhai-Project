@@ -1,3 +1,5 @@
+import { areas } from "./areas.ts";
+import { business } from "./business.ts";
 import type { PageMeta, Placeholder } from "./types";
 
 export const servicesPage = {
@@ -7,7 +9,7 @@ export const servicesPage = {
       "AC repair and installation, fridge repair, washing machine repair and annual service contracts in Jeddah. All brands.",
   } satisfies PageMeta,
   heading: "Our services",
-  intro: "Three kinds of repair, AC installation, and yearly contracts for the whole home.",
+  intro: "AC, fridge and washing machine repair, AC installation, and annual service contracts.",
   repairs: "Something is broken",
   planned: "Nothing is broken yet",
   notSure: {
@@ -32,7 +34,7 @@ export const areasPage = {
       "The area and street name",
       "The building number, floor and flat",
       "A landmark nearby, such as a mosque, school or shop",
-      "Or simply your location, shared in WhatsApp",
+      "Or your location, shared in WhatsApp",
     ],
   },
   elsewhere: {
@@ -47,15 +49,18 @@ export const aboutPage = {
     description:
       "Ali Cooling Center repairs ACs, fridges and washing machines in Jeddah, all brands, with 15+ years of experience.",
   } satisfies PageMeta,
-  heading: "A repair business for the machines a Jeddah home depends on",
+  heading: `About ${business.name}`,
   intro:
-    "Ali Cooling Center repairs ACs, fridges and washing machines, installs AC units, and offers annual service contracts.",
+    "We repair ACs, fridges and washing machines, install AC units, and offer annual service contracts.",
+  factsHeading: "The business in brief",
   facts: [
-    { term: "Experience", text: "15+ years" },
+    { term: "Experience", text: `${business.yearsOfExperience} years` },
     { term: "Brands", text: "We repair all of them" },
-    { term: "Area", text: "Al Faisaliyyah, Ash Shati and Ar Rawdah, in Jeddah" },
+    {
+      term: "Where we work",
+      text: [...areas.map(({ name }) => name), business.city].join(", "),
+    },
   ],
-  factsHeading: "The short version",
 };
 
 export const faqPage = {
@@ -75,7 +80,7 @@ export const contactPage = {
       "Call, WhatsApp or email Ali Cooling Center about an AC, fridge or washing machine repair in Jeddah.",
   } satisfies PageMeta,
   heading: "Contact us",
-  intro: "Broken right now? Calling or WhatsApp is the most direct way to reach us.",
+  intro: "Call, send a WhatsApp message or email, or use the form below.",
   labels: {
     phone: "Phone",
     whatsapp: "WhatsApp",

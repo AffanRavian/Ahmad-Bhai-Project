@@ -10,7 +10,7 @@ export const acInstallation: ServicePage = {
   intro:
     "Moving in, finishing a room or replacing an old unit? We install split, window and ducted ACs.",
   process: {
-    heading: "From empty wall to cool room",
+    heading: "How an installation works",
     steps: [
       {
         title: "Tell us about the room",
@@ -48,7 +48,7 @@ export const acInstallation: ServicePage = {
 };
 
 export const acTypes = {
-  heading: "Three kinds of AC, three kinds of space",
+  heading: "Split, window or ducted?",
   detailLabel: "Useful to know",
   split: {
     title: "Split units",

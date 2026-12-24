@@ -8,21 +8,17 @@ export const washingMachineRepair: ServicePage = {
   },
   heading: "Washing machine repair in Jeddah",
   intro:
-    "Stuck with a drum full of water or a pile of dripping clothes? We repair top-load and front-load machines.",
+    "Stuck with a drum full of water or a pile of dripping clothes? We repair top-load machines, with the lid on top, and front-load machines, with a round door.",
   process: {
-    heading: "What we need from you, and what follows",
+    heading: "How the repair works",
     steps: [
       {
         title: "Say where the wash stops",
         text: "Add whether it is a top-load or front-load machine, and copy any code you see on the display.",
       },
       {
-        title: "The technician visits",
+        title: "The technician comes to repair it",
         text: "Tell us beforehand if the drum is still full or the door is locked with clothes inside.",
-      },
-      {
-        title: "The machine is repaired",
-        text: "The work is on the leak, the draining or the spinning, whichever part of the wash let you down.",
       },
     ],
   },
@@ -46,20 +42,17 @@ export const washingMachineRepair: ServicePage = {
     ],
   },
   related: [
-    { slug: "fridge-repair", reason: "If the kitchen has a second problem" },
+    { slug: "fridge-repair", reason: "If your fridge needs a repair too" },
     { slug: "annual-service-contracts", reason: "If you want planned visits for your appliances" },
   ],
 };
 
 export const washProblems: {
   heading: string;
-  intro: string;
   detailLabel: string;
   items: (ProblemDetail & { moment: string })[];
-  types: { heading: string; items: { name: string; text: string }[] };
 } = {
   heading: "Where in the wash does it go wrong?",
-  intro: "Each fault tends to show itself at its own moment.",
   detailLabel: "Watch for",
   items: [
     {
@@ -81,11 +74,4 @@ export const washProblems: {
       detail: "Is it every load, or only big ones?",
     },
   ],
-  types: {
-    heading: "Which machine is yours?",
-    items: [
-      { name: "Top-load", text: "The lid is on top and you drop clothes in from above." },
-      { name: "Front-load", text: "A round door at the front, usually with a rubber ring." },
-    ],
-  },
 };

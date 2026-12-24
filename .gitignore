@@ -11,3 +11,6 @@ next-env.d.ts
 coverage/
 playwright-report/
 test-results/
+
+# The copy of the project sent to the server (see README)
+*.bundle

@@ -7,6 +7,10 @@ export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
   use: { baseURL, contextOptions: { reducedMotion: "reduce" } },
+  projects: (["chromium", "firefox", "webkit"] as const).map((browserName) => ({
+    name: browserName,
+    use: { browserName },
+  })),
   webServer: process.env.BASE_URL
     ? undefined
     : { command: "npm run dev", url: baseURL, reuseExistingServer: true },

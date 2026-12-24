@@ -8,11 +8,11 @@ export const repairSteps: Step[] = [
     text: "Call, send a WhatsApp message or request a repair here. Say what the appliance is doing and which area you live in.",
   },
   {
-    title: "The technician visits",
-    text: "We arrange a visit to your home, where the technician looks at the appliance.",
+    title: "We agree on a visit",
+    text: "We contact you to arrange when the technician comes to your home.",
   },
   {
-    title: "The repair is done",
-    text: "The technician repairs the AC, fridge or washing machine.",
+    title: "The technician comes to repair it",
+    text: "Show them what is wrong and where you notice it.",
   },
 ];

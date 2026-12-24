@@ -97,16 +97,23 @@
   }
 }
 
-/* Solid by default. Glass is added only where it is supported and welcome. */
+/*
+ * Solid where blur is missing or unwelcome. The reduced-transparency rule comes last and undoes the
+ * glass, because "not (…)" would never match in browsers that do not know the setting.
+ */
 @utility glass {
   border-color: var(--color-white);
   background: var(--color-white);
 
-  @supports (backdrop-filter: blur(1px)) {
-    @media not (prefers-reduced-transparency: reduce) {
-      border-color: rgb(255 255 255 / 0.9);
-      background: rgb(255 255 255 / 0.7);
-      backdrop-filter: blur(10px);
-    }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    border-color: rgb(255 255 255 / 0.9);
+    background: rgb(255 255 255 / 0.7);
+    backdrop-filter: blur(10px);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    border-color: var(--color-white);
+    background: var(--color-white);
+    backdrop-filter: none;
   }
 }
