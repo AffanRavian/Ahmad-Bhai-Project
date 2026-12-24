@@ -2,7 +2,7 @@
 
 Marketing and booking site for a home appliance repair business in Jeddah. Built with Next.js (App Router), strict TypeScript and Tailwind CSS.
 
-**Status:** Stage 1 of 5 (foundation). The home page is a plain stand-in until the design stage.
+**Status:** Stage 2 of 5 (design system and home hero). The section under the hero is a temporary stand-in for the booking form.
 
 ## What you need
 
@@ -34,20 +34,23 @@ To catch emails in this mode, also run `docker compose -f compose.dev.yaml up ma
 
 ## Checks
 
-| Command                 | What it does                                                              |
-| ----------------------- | ------------------------------------------------------------------------- |
-| `npm run lint`          | ESLint                                                                    |
-| `npm run typecheck`     | Generates route types, then runs TypeScript                               |
-| `npm test`              | Unit tests                                                                |
-| `npm run format`        | Formats every file (`format:check` only reports)                          |
-| `npm run check:content` | Lists the remaining placeholders and exits with an error if there are any |
+| Command                           | What it does                                                                                                |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `npm run lint`                    | ESLint                                                                                                      |
+| `npm run typecheck`               | Generates route types, then runs TypeScript                                                                 |
+| `npm test`                        | Unit tests                                                                                                  |
+| `npm run test:e2e`                | Browser tests. Run `npx playwright install chromium` once first. Set `BASE_URL` to test a running container |
+| `npm run screenshots -- <folder>` | Saves screenshots of the running site                                                                       |
+| `npm run build:icons`             | Rebuilds the favicon and app icons after a logo change                                                      |
+| `npm run format`                  | Formats every file (`format:check` only reports)                                                            |
+| `npm run check:content`           | Lists the remaining placeholders and exits with an error if there are any                                   |
 
 ## Replace the placeholders
 
 1. Run `npm run check:content` to see what is left.
 2. Edit the listed file in `src/content/`. The business name, phone, WhatsApp, email, address and hours are all in `src/content/business.ts`.
 3. Delete `isPlaceholder: true` from each entry once its value is real.
-4. Put `logo-full.png`, `logo-symbol.png` and `logo-white.png` in `public/brand/`.
+4. If a logo in `public/brand/` changes, run `npm run build:icons`.
 5. Rebuild.
 
 ## Environment variables
@@ -94,6 +97,8 @@ The site stays hidden from search engines until you set `SITE_INDEXABLE=true` an
 
 ```
 src/app/       routes, layout, API routes
+src/components/ interface parts, layout and page sections
+src/features/  the problem picker
 src/content/   all business text and contact details
 src/lib/       environment validation and small helpers
 scripts/       the placeholder check

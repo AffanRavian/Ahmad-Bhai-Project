@@ -1,1 +1,108 @@
 @import "tailwindcss";
+
+@theme {
+  /* Only the brand colours exist, so a stray palette colour cannot slip in. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-mist: #eaf3f5;
+  --color-ink: #0f2e3a;
+  --color-ink-soft: #3b5661;
+  --color-sea: #0b6e7f;
+  --color-sea-deep: #095a68;
+  --color-sun: #f2b33d;
+  --color-whatsapp: #0f7a4f;
+  --color-whatsapp-deep: #0b6340;
+  --color-line: #c3d8dd;
+  /* Breeze bands: Sea thinned with Mist, palest at the top as in rising air. */
+  --color-breeze-1: #b5dae0;
+  --color-breeze-2: #86c3cd;
+  --color-breeze-3: #57a9b7;
+
+  --font-sans: var(--font-rubik), system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.45;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.25;
+  --text-section: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-section--line-height: 1.15;
+  --text-display: clamp(1.75rem, 0.95rem + 3.3vw, 3.75rem);
+  --text-display--line-height: 1.08;
+
+  --radius-*: initial;
+  --radius-control: 0.875rem;
+  --radius-panel: 1.75rem;
+
+  --shadow-*: initial;
+  --shadow-glass: 0 1.25rem 3rem -1rem rgb(11 110 127 / 0.32);
+
+  --animate-breeze: breeze 2.6s cubic-bezier(0.3, 0.1, 0.2, 1) both;
+
+  @keyframes breeze {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+:root {
+  --header-height: 4rem;
+  --action-bar-height: calc(4.25rem + env(safe-area-inset-bottom));
+}
+
+@media (width >= 64rem) {
+  :root {
+    --header-height: 5.25rem;
+    --action-bar-height: 0rem;
+  }
+}
+
+@layer base {
+  html {
+    /* Keeps focused and linked elements clear of the header and the mobile bar. */
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    scroll-padding-bottom: calc(var(--action-bar-height) + 1rem);
+  }
+
+  body {
+    padding-bottom: var(--action-bar-height);
+    background: var(--color-mist);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Solid by default. Glass is added only where it is supported and welcome. */
+@utility glass {
+  border-color: var(--color-white);
+  background: var(--color-white);
+
+  @supports (backdrop-filter: blur(1px)) {
+    @media not (prefers-reduced-transparency: reduce) {
+      border-color: rgb(255 255 255 / 0.9);
+      background: rgb(255 255 255 / 0.7);
+      backdrop-filter: blur(10px);
+    }
+  }
+}
