@@ -18,7 +18,8 @@
     "check:content": "node scripts/check-content.ts",
     "test:e2e": "playwright test",
     "build:icons": "node scripts/build-icons.ts",
-    "screenshots": "node scripts/screenshots.ts"
+    "build:placeholders": "node scripts/build-placeholder-photos.ts",
+    "screenshots": "node e2e/screenshots.ts"
   },
   "dependencies": {
     "next": "16.5.3",

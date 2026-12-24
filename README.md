@@ -2,7 +2,7 @@
 
 Marketing and booking site for a home appliance repair business in Jeddah. Built with Next.js (App Router), strict TypeScript and Tailwind CSS.
 
-**Status:** Stage 2 of 5 (design system and home hero). The section under the hero is a temporary stand-in for the booking form.
+**Status:** Stage 3 of 5 (all pages and content). The request section on each page is a temporary stand-in for the booking form.
 
 ## What you need
 
@@ -53,6 +53,12 @@ To catch emails in this mode, also run `docker compose -f compose.dev.yaml up ma
 4. If a logo in `public/brand/` changes, run `npm run build:icons`.
 5. Rebuild.
 
+**Photos:** the list, with sizes, is in `src/content/photos.ts`. Save each photo in `public/photos/` at the size given there, then change its `src` and `alt` and delete `isPlaceholder: true`. The layout does not move.
+
+**Reviews:** in `src/content/reviews.ts`, replace the samples with reviews copied word for word from the business's Google listing, for example `{ name: "...", rating: 5, text: "..." }`. The section stays hidden in production until there is a real one.
+
+**In development** unconfirmed contact details carry a yellow "Placeholder" tag. In production the tags are gone, and the address and working hours stay hidden until they are real.
+
 ## Environment variables
 
 Copy `.env.example` to `.env`. It is ignored by git and by Docker builds. The server refuses to start if a value is missing or wrong, and names the variable.
@@ -98,6 +104,7 @@ The site stays hidden from search engines until you set `SITE_INDEXABLE=true` an
 ```
 src/app/       routes, layout, API routes
 src/components/ interface parts, layout and page sections
+src/components/service-pages/  the section that is unique to each service
 src/features/  the problem picker
 src/content/   all business text and contact details
 src/lib/       environment validation and small helpers

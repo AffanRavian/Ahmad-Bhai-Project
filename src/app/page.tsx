@@ -1,14 +1,23 @@
-import { BreezeBands } from "@/components/sections/BreezeBands";
 import { Hero } from "@/components/sections/Hero";
-import { TemporaryRequest } from "@/components/sections/TemporaryRequest";
+import { HomeAreas, HomeExperience } from "@/components/sections/HomeAbout";
+import { HomeQuestions } from "@/components/sections/HomeQuestions";
+import { HomeServices } from "@/components/sections/HomeServices";
+import { HomeSteps } from "@/components/sections/HomeSteps";
+import { Reviews } from "@/components/sections/Reviews";
 import { PickerProvider } from "@/features/problem-picker/PickerProvider";
+import { PickerRequest } from "@/features/problem-picker/PickerRequest";
 
 export default function HomePage() {
   return (
     <PickerProvider>
-      <BreezeBands />
       <Hero />
-      <TemporaryRequest />
+      <HomeServices />
+      <HomeSteps />
+      <HomeExperience />
+      <HomeAreas />
+      <Reviews />
+      <HomeQuestions />
+      <PickerRequest />
     </PickerProvider>
   );
 }

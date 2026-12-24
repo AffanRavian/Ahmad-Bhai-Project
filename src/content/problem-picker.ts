@@ -1,4 +1,12 @@
-export type Problem = { id: string; label: string; reply: string };
+import type { ServiceSlug } from "./types";
+
+export type Problem = {
+  id: string;
+  label: string;
+  reply: string;
+  /** Only where the answer, not the appliance, decides the service. */
+  service?: ServiceSlug;
+};
 
 export type Appliance = {
   id: "ac" | "fridge" | "washing-machine" | "other";
@@ -6,6 +14,7 @@ export type Appliance = {
   /** A few examples, shown where there is room for them. */
   hint?: string;
   question: string;
+  service?: ServiceSlug;
   problems: Problem[];
 };
 
@@ -14,6 +23,7 @@ const notSure = (reply: string): Problem => ({ id: "not-sure", label: "I'm not s
 export const appliances: Appliance[] = [
   {
     id: "ac",
+    service: "ac-repair",
     label: "AC",
     hint: "Not cooling, leaking or noisy",
     question: "What is it doing?",
@@ -46,6 +56,7 @@ export const appliances: Appliance[] = [
   },
   {
     id: "fridge",
+    service: "fridge-repair",
     label: "Fridge",
     question: "What is it doing?",
     problems: [
@@ -78,6 +89,7 @@ export const appliances: Appliance[] = [
   },
   {
     id: "washing-machine",
+    service: "washing-machine-repair",
     label: "Washing machine",
     question: "What is it doing?",
     problems: [
@@ -108,11 +120,13 @@ export const appliances: Appliance[] = [
     problems: [
       {
         id: "ac-installation",
+        service: "ac-installation",
         label: "A new AC installed",
         reply: "We install split, window and ducted units. Tell us which one you have or want.",
       },
       {
         id: "service-contract",
+        service: "annual-service-contracts",
         label: "Yearly service visits",
         reply:
           "That's our annual service contract: scheduled visits for your AC units and appliances.",
@@ -136,10 +150,12 @@ export const temporaryRequestText = {
   notice: "Temporary section",
   heading: "Your repair request",
   explanation:
-    "The booking form will go here. For now, this shows which answers it will start with. Nothing has been sent.",
-  appliance: "What needs fixing",
-  problem: "What it is doing",
-  empty: "Not answered yet",
+    "The booking form will go here. For now, this shows what it will start with. Nothing has been sent.",
+  service: "Service",
+  problem: "Problem",
+  serviceEmpty: "Not chosen yet",
+  problemEmpty: "Not answered yet",
   change: "Change answers",
-  start: "Answer the two questions",
+  start: "Answer two questions",
+  otherService: "Choose another service",
 };

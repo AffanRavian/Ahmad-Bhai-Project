@@ -1,55 +1,77 @@
 import Image from "next/image";
-import { areas } from "@/content/areas";
+import Link from "next/link";
+import { PlaceholderTag } from "@/components/ui/PlaceholderTag";
 import { business } from "@/content/business";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
+import { areaNames } from "@/lib/area-names";
 import { callLink, formatPhone, whatsAppLink } from "@/lib/phone";
+import { servicePath } from "@/lib/services";
 import logo from "../../../public/brand/logo-white.png";
 
 const link =
-  "inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-white";
+  "inline-flex min-h-11 min-w-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-white";
+
+const { navigation, footer, actions } = site;
+const columns = [
+  {
+    heading: footer.services,
+    links: services.map(({ slug, name }) => ({ name, href: servicePath(slug) })),
+  },
+  {
+    heading: footer.more,
+    links: [...navigation.pages.filter(({ href }) => href !== "/services"), footer.privacy],
+  },
+];
 
 export function Footer() {
+  const { name, city, phone, whatsapp, email } = business;
   return (
     <footer className="bg-ink text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:py-16">
-        <Image src={logo} alt={business.name} sizes="13rem" className="h-16 w-auto" />
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-[2fr_1.4fr_1.2fr_1fr] lg:py-16">
         <div>
-          <h2 className="font-semibold">{site.footer.contact}</h2>
+          <Image src={logo} alt={name} sizes="13rem" className="h-16 w-auto" />
+          <p className="mt-4 max-w-[26ch]">
+            {areaNames}, {city}
+          </p>
+        </div>
+        <div>
+          <h2 className="font-semibold">{footer.contact}</h2>
           <ul className="mt-1">
             <li>
-              <a href={callLink(business.phone.value)} className={link}>
-                {site.footer.phone}: {formatPhone(business.phone.value)}
+              <a href={callLink(phone.value)} className={link}>
+                {footer.phone}: {formatPhone(phone.value)}
               </a>
+              <PlaceholderTag of={phone} />
             </li>
             <li>
-              <a href={whatsAppLink(business.whatsapp.value)} className={link}>
-                {site.actions.whatsapp}
+              <a href={whatsAppLink(whatsapp.value)} className={link}>
+                {actions.whatsapp}
               </a>
+              <PlaceholderTag of={whatsapp} />
             </li>
             <li>
-              <a href={`mailto:${business.email.value}`} className={link}>
-                {business.email.value}
+              <a href={`mailto:${email.value}`} className={link}>
+                {email.value}
               </a>
+              <PlaceholderTag of={email} />
             </li>
           </ul>
         </div>
-        <div>
-          <h2 className="font-semibold">{site.footer.services}</h2>
-          <ul className="mt-3 grid gap-2">
-            {services.map(({ slug, name }) => (
-              <li key={slug}>{name}</li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="font-semibold">{site.footer.areas}</h2>
-          <ul className="mt-3 grid gap-2">
-            {areas.map(({ slug, name }) => (
-              <li key={slug}>{name}</li>
-            ))}
-          </ul>
-        </div>
+        {columns.map(({ heading, links }) => (
+          <div key={heading}>
+            <h2 className="font-semibold">{heading}</h2>
+            <ul className="mt-1">
+              {links.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={link}>
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </footer>
   );

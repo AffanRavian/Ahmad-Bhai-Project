@@ -17,7 +17,7 @@ const rubik = Rubik({ subsets: ["latin"], variable: "--font-rubik" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: business.name,
+  title: { default: `${business.name}: ${home.heading}`, template: `%s | ${business.name}` },
   description: home.intro,
   robots: { index: SITE_INDEXABLE, follow: SITE_INDEXABLE },
 };
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {site.skipToContent}
         </a>
         <Header />
-        <main id={MAIN_ID} tabIndex={-1} className="relative isolate overflow-clip outline-none">
+        <main id={MAIN_ID} tabIndex={-1} className="outline-none">
           {children}
         </main>
         <Footer />

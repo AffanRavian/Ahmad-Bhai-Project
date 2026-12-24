@@ -7,6 +7,8 @@ import { site } from "@/content/site";
 import { REQUEST_HEADING_ID } from "@/lib/anchors";
 import { callLink, formatPhone } from "@/lib/phone";
 import logo from "../../../public/brand/logo-full.png";
+import { MobileMenu } from "./MobileMenu";
+import { NavLinks } from "./NavLinks";
 
 export function Header() {
   return (
@@ -22,14 +24,19 @@ export function Header() {
           />
         </Link>
         <div className="hidden items-center gap-3 lg:flex">
-          <ButtonLink href={callLink(business.phone.value)} variant="quiet">
+          <nav aria-label={site.navigation.label}>
+            <NavLinks listClassName="flex" linkClassName="px-3" />
+          </nav>
+          <ButtonLink href={callLink(business.phone.value)} variant="quiet" className="px-3">
             <Icon name="phone" />
-            {formatPhone(business.phone.value)}
+            <span className="xl:hidden">{site.actions.call}</span>
+            <span className="hidden xl:inline">{formatPhone(business.phone.value)}</span>
           </ButtonLink>
           <ButtonLink href={`#${REQUEST_HEADING_ID}`} variant="primary">
             {site.actions.requestRepair}
           </ButtonLink>
         </div>
+        <MobileMenu />
       </div>
     </header>
   );

@@ -24,9 +24,13 @@ const drawings: Record<Appliance["id"], { width: number; body: string; air: stri
   },
 };
 
-type ApplianceDrawingProps = { name: Appliance["id"]; className?: string };
+type ApplianceDrawingProps = { name: Appliance["id"]; className?: string; onDark?: boolean };
 
-export function ApplianceDrawing({ name, className = "h-11 lg:h-16" }: ApplianceDrawingProps) {
+export function ApplianceDrawing({
+  name,
+  className = "h-11 lg:h-16",
+  onDark = false,
+}: ApplianceDrawingProps) {
   const { width, body, air } = drawings[name];
   return (
     <svg
@@ -36,8 +40,12 @@ export function ApplianceDrawing({ name, className = "h-11 lg:h-16" }: Appliance
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d={body} className="stroke-ink" vectorEffect="non-scaling-stroke" />
-      <path d={air} className="stroke-sea" vectorEffect="non-scaling-stroke" />
+      <path d={body} className="stroke-current" vectorEffect="non-scaling-stroke" />
+      <path
+        d={air}
+        className={onDark ? "stroke-current" : "stroke-sea"}
+        vectorEffect="non-scaling-stroke"
+      />
     </svg>
   );
 }

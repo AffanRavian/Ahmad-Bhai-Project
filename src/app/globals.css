@@ -17,6 +17,8 @@
   --color-breeze-1: #b5dae0;
   --color-breeze-2: #86c3cd;
   --color-breeze-3: #57a9b7;
+  /* On every page except the home hero the bands are only a hint. */
+  --color-breeze-quiet: #dbebee;
 
   --font-sans: var(--font-rubik), system-ui, sans-serif;
 

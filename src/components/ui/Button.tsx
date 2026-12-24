@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ComponentProps } from "react";
 
 const variants = {
@@ -33,11 +34,20 @@ export function Button({
   );
 }
 
+/** Pages of this site open through the router; phone, WhatsApp and same-page links do not. */
 export function ButtonLink({
   variant,
   size = "regular",
   className = "",
+  href,
   ...props
-}: ComponentProps<"a"> & ButtonStyle) {
-  return <a className={`${base} ${variants[variant]} ${sizes[size]} ${className}`} {...props} />;
+}: ComponentProps<"a"> & ButtonStyle & { href: string }) {
+  const Anchor = href.startsWith("/") ? Link : "a";
+  return (
+    <Anchor
+      href={href}
+      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
+      {...props}
+    />
+  );
 }

@@ -1,0 +1,15 @@
+export const pages = [
+  "/",
+  "/services",
+  "/services/ac-repair",
+  "/services/ac-installation",
+  "/services/fridge-repair",
+  "/services/washing-machine-repair",
+  "/services/annual-service-contracts",
+  "/areas",
+  "/about",
+  "/faq",
+  "/contact",
+  "/privacy",
+  "/this-page-does-not-exist",
+];
