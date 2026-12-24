@@ -4,7 +4,7 @@ test("carries the answers to the request section with the keyboard alone", async
   await page.goto("/");
   const main = page.getByRole("main");
 
-  await main.getByRole("button", { name: "AC", exact: true }).focus();
+  await main.getByRole("button", { name: /^AC/ }).focus();
   await page.keyboard.press("Enter");
   const question = main.getByRole("heading", { name: "What is it doing?" });
   await expect(question).toBeFocused();
@@ -57,8 +57,9 @@ test("shows the essentials on a phone without scrolling", async ({ page }) => {
 
   for (const item of [
     main.getByRole("heading", { level: 1 }),
+    main.getByText("15+ years of experience. All brands."),
     main.getByRole("heading", { name: "What needs fixing?" }),
-    main.getByRole("button", { name: "Something else" }),
+    ...(await main.getByRole("button").all()),
   ]) {
     const box = (await item.boundingBox())!;
     expect(box.y + box.height).toBeLessThanOrEqual(barTop);
@@ -83,3 +84,24 @@ for (const width of [320, 360, 768, 1440]) {
     }
   });
 }
+
+test("never shows the end of a breeze band", async ({ page }) => {
+  await page.goto("/");
+  for (const width of [320, 390, 639, 640, 768, 1023, 1024, 1280, 1440, 1920, 2560, 3840]) {
+    await page.setViewportSize({ width, height: 900 });
+    const ends = await page.getByTestId("breeze").evaluate((svg) =>
+      [...svg.querySelectorAll("path")].map((path) => {
+        const matrix = path.getScreenCTM()!;
+        const halfStroke = (parseFloat(getComputedStyle(path).strokeWidth) / 2) * matrix.a;
+        const start = path.getPointAtLength(0).matrixTransform(matrix).x + halfStroke;
+        const end =
+          path.getPointAtLength(path.getTotalLength()).matrixTransform(matrix).x - halfStroke;
+        return { start, end };
+      }),
+    );
+    for (const { start, end } of ends) {
+      expect(start, `left end at ${width}px`).toBeLessThanOrEqual(0);
+      expect(end, `right end at ${width}px`).toBeGreaterThanOrEqual(width);
+    }
+  }
+});

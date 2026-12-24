@@ -55,7 +55,7 @@ export function ProblemPicker() {
           aria-labelledby={PICKER_HEADING_ID}
           className="mt-3 grid grid-cols-3 gap-2.5 lg:mt-6 lg:gap-4"
         >
-          {appliances.map(({ id, label }) => (
+          {appliances.map(({ id, label, hint }) => (
             <li key={id} className={id === MAIN_APPLIANCE ? "col-span-3" : undefined}>
               <ChoiceButton
                 layout={id === MAIN_APPLIANCE ? "wide" : "tile"}
@@ -66,7 +66,14 @@ export function ProblemPicker() {
                   name={id}
                   className={id === MAIN_APPLIANCE ? "h-14 lg:h-26" : undefined}
                 />
-                {label}
+                <span>
+                  {label}
+                  {hint && (
+                    <span className="block text-small font-normal text-balance lg:text-body">
+                      {hint}
+                    </span>
+                  )}
+                </span>
               </ChoiceButton>
             </li>
           ))}
@@ -125,8 +132,8 @@ export function ProblemPicker() {
           )}
           {canGoForward && (
             <Button
-              variant="quiet"
-              className="-mr-3 ml-auto"
+              variant="outline"
+              className="ml-auto"
               onClick={() => dispatch({ type: "goTo", step: step === 1 ? 2 : 3 })}
             >
               {pickerText.next}

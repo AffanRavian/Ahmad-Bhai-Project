@@ -6,7 +6,7 @@ const [folder = "docs/screenshots", address = "http://localhost:3000"] = process
 const phone = { width: 390, height: 844 };
 const desktop = { width: 1440, height: 900 };
 
-const toStep2 = (page: Page) => page.getByRole("button", { name: "AC", exact: true }).click();
+const toStep2 = (page: Page) => page.getByRole("button", { name: /^AC/ }).click();
 const toStep3 = async (page: Page) => {
   await toStep2(page);
   await page.getByRole("button", { name: "Leaking water" }).click();

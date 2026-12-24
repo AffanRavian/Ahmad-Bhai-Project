@@ -3,6 +3,8 @@ export type Problem = { id: string; label: string; reply: string };
 export type Appliance = {
   id: "ac" | "fridge" | "washing-machine" | "other";
   label: string;
+  /** A few examples, shown where there is room for them. */
+  hint?: string;
   question: string;
   problems: Problem[];
 };
@@ -13,6 +15,7 @@ export const appliances: Appliance[] = [
   {
     id: "ac",
     label: "AC",
+    hint: "Not cooling, leaking or noisy",
     question: "What is it doing?",
     problems: [
       {
