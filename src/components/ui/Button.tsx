@@ -11,13 +11,13 @@ const variants = {
 const sizes = {
   regular: "gap-2 px-5",
   /** For the mobile bar, where three buttons share one row. */
-  compact: "gap-1.5 px-1 text-small",
+  compact: "gap-1.5 px-1",
 };
 
 type ButtonStyle = { variant: keyof typeof variants; size?: keyof typeof sizes };
 
 const base =
-  "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-control py-2.5 text-center font-medium transition-[background-color,translate] active:translate-y-px";
+  "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-control py-2.5 text-center font-heading text-button font-semibold transition-[background-color,translate] active:translate-y-px";
 
 export function Button({
   variant,

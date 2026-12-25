@@ -17,7 +17,7 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 import { photos } from "@/content/photos";
 import { servicePages } from "@/content/service-pages";
 import { services } from "@/content/services";
-import type { ServiceSlug } from "@/content/types";
+import type { Photo, ServiceSlug } from "@/content/types";
 import { BookingForm } from "@/features/booking/BookingForm";
 import { BookingSection } from "@/features/booking/BookingSection";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -30,6 +30,8 @@ type Layout = {
   Main: ComponentType;
   steps: "row" | "column";
   aside?: ReactNode;
+  /** Under the heading of the steps, where the "column" layout has room. */
+  processPhoto?: Photo;
 };
 
 const headerPhotoSizes = "(min-width: 64rem) 37rem, 100vw";
@@ -38,7 +40,7 @@ const layouts: Record<ServiceSlug, Layout> = {
   "ac-repair": {
     Main: AcRepairSection,
     steps: "row",
-    aside: <PhotoFrame photo={photos.acRepair} sizes={headerPhotoSizes} preload />,
+    aside: <PhotoFrame photo={photos.acCoil} sizes={headerPhotoSizes} preload />,
   },
   "ac-installation": { Main: AcInstallationSection, steps: "column" },
   "fridge-repair": { Main: FridgeRepairSection, steps: "row" },
@@ -46,8 +48,13 @@ const layouts: Record<ServiceSlug, Layout> = {
     Main: WashingMachineSection,
     steps: "column",
     aside: <PhotoFrame photo={photos.washingMachine} sizes={headerPhotoSizes} preload />,
+    processPhoto: photos.appliancePanel,
   },
-  "annual-service-contracts": { Main: AnnualContractsSection, steps: "column" },
+  "annual-service-contracts": {
+    Main: AnnualContractsSection,
+    steps: "column",
+    aside: <PhotoFrame photo={photos.acWall} sizes={headerPhotoSizes} preload />,
+  },
 };
 
 /** Any other address under /services is a 404. */
@@ -73,7 +80,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!isServiceSlug(slug)) notFound();
 
   const { heading, intro, process, questions, related } = servicePages[slug];
-  const { Main, steps, aside } = layouts[slug];
+  const { Main, steps, aside, processPhoto } = layouts[slug];
   const trail = [findPage("/services"), { name: findService(slug).name, href: servicePath(slug) }];
 
   return (
@@ -88,7 +95,16 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         labelledBy="process"
         className={steps === "column" ? "grid gap-10 lg:grid-cols-[2fr_3fr]" : "grid gap-10"}
       >
-        <SectionHeading id="process">{process.heading}</SectionHeading>
+        <div>
+          <SectionHeading id="process">{process.heading}</SectionHeading>
+          {processPhoto && (
+            <PhotoFrame
+              photo={processPhoto}
+              sizes="(min-width: 64rem) 28rem, (min-width: 40rem) 24rem, 100vw"
+              className="mt-6 sm:max-w-sm lg:max-w-none"
+            />
+          )}
+        </div>
         <Steps steps={process.steps} layout={steps} />
       </Section>
       <Section tone="white" labelledBy="questions">

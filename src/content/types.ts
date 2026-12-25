@@ -6,7 +6,7 @@ export type Placeholder = { isPlaceholder?: true };
 
 export type Fact = Placeholder & { value: string };
 
-export type Photo = Placeholder & { src: string; alt: string; width: number; height: number };
+export type Photo = { src: string; alt: string; width: number; height: number };
 
 export type ServiceSlug =
   | "ac-repair"

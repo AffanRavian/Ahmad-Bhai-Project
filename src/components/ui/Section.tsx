@@ -20,7 +20,7 @@ export function Section({ tone, labelledBy, className = "", children }: SectionP
 
 export function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="max-w-[22ch] text-section font-semibold text-balance">
+    <h2 id={id} className="max-w-[26ch] text-section text-balance">
       {children}
     </h2>
   );

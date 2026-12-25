@@ -18,10 +18,8 @@ export function BookingSent({ request, onAgain }: BookingSentProps) {
   const { sent } = bookingText;
   return (
     <div>
-      <span className="grid size-12 place-items-center rounded-full bg-sun">
-        <Icon name="check" className="size-7" />
-      </span>
-      <h3 ref={heading} tabIndex={-1} className="mt-4 text-title font-semibold outline-none">
+      <Icon name="success" className="size-12 text-whatsapp" />
+      <h3 ref={heading} tabIndex={-1} className="mt-4 text-title outline-none">
         {sent.heading}
       </h3>
       <p className="mt-2">{sent.contact(formatPhone(request.phone))}</p>
@@ -36,7 +34,7 @@ export function BookingSent({ request, onAgain }: BookingSentProps) {
         <Icon name="whatsapp" />
         {sent.whatsapp}
       </ButtonLink>
-      <p className="mt-2 max-w-[48ch] text-small">{sent.whatsappNote}</p>
+      <p className="mt-2 max-w-[57ch] text-small">{sent.whatsappNote}</p>
       <Button variant="quiet" className="mt-6 -ml-5" onClick={onAgain}>
         {sent.again}
       </Button>

@@ -21,7 +21,7 @@ export default function ContactPage() {
         <div className="mx-auto grid max-w-7xl gap-x-14 gap-y-12 px-4 py-10 sm:px-8 lg:grid-cols-2 lg:py-16">
           <ContactDetails />
           <section aria-labelledby="map">
-            <h2 id="map" className="text-title font-semibold">
+            <h2 id="map" className="text-title">
               {map.heading}
               <PlaceholderTag of={business.mapLocation} />
             </h2>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
 import { HomeAreas, HomeExperience } from "@/components/sections/HomeAbout";
+import { HomePhoto } from "@/components/sections/HomePhoto";
 import { HomeQuestions } from "@/components/sections/HomeQuestions";
 import { HomeServices } from "@/components/sections/HomeServices";
 import { HomeSteps } from "@/components/sections/HomeSteps";
@@ -16,6 +17,7 @@ export default function HomePage() {
   return (
     <PickerProvider>
       <Hero />
+      <HomePhoto />
       <HomeServices />
       <HomeSteps />
       <HomeExperience />

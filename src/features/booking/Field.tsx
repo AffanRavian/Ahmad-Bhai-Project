@@ -48,7 +48,7 @@ export function Field({ name, label, hint, error, className, children }: FieldPr
       })}
       {error && (
         <p id={errorId} className="mt-1.5 flex gap-1.5 text-small font-medium text-error">
-          <Icon name="alert" className="mt-0.5 size-4" />
+          <Icon name="error" className="mt-0.5 size-4" />
           {error}
         </p>
       )}

@@ -10,7 +10,7 @@ type StepsProps = { steps: Step[]; layout: keyof typeof layouts };
 /** Numbered because the order matters. */
 export function Steps({ steps, layout }: StepsProps) {
   return (
-    <ol className={`grid ${layouts[layout].list}`}>
+    <ol className={`grid content-start ${layouts[layout].list}`}>
       {steps.map(({ title, text }, index) => (
         <li key={title} className={`flex gap-5 ${layouts[layout].item}`}>
           <span
@@ -20,8 +20,8 @@ export function Steps({ steps, layout }: StepsProps) {
             {index + 1}
           </span>
           <div className={layout === "row" ? "md:mt-4" : ""}>
-            <h3 className="text-lead font-semibold">{title}</h3>
-            <p className="mt-1 max-w-[44ch]">{text}</p>
+            <h3 className="text-lead">{title}</h3>
+            <p className="mt-1 max-w-[52ch]">{text}</p>
           </div>
         </li>
       ))}

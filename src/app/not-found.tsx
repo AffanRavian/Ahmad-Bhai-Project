@@ -21,7 +21,7 @@ export default function NotFound() {
       </PageHeader>
       <div className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-8 lg:py-16">
-          <h2 className="text-title font-semibold">{servicesHeading}</h2>
+          <h2 className="text-title">{servicesHeading}</h2>
           <ul className="mt-3 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {services.map(({ slug, name }) => (
               <li key={slug}>

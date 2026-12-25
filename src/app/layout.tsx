@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Rubik } from "next/font/google";
+import { Barlow_Semi_Condensed, Source_Sans_3 } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -14,7 +14,12 @@ import "./globals.css";
 
 const { SITE_URL, SITE_INDEXABLE } = readSiteEnv();
 
-const rubik = Rubik({ subsets: ["latin"], variable: "--font-rubik" });
+const barlow = Barlow_Semi_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-barlow",
+});
+const sourceSans = Source_Sans_3({ subsets: ["latin"], variable: "--font-source-sans" });
 
 /**
  * Every page is drawn per visit, because each visit needs its own code in the Content Security
@@ -33,7 +38,11 @@ export const viewport: Viewport = { viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={rubik.variable} data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      className={`${barlow.variable} ${sourceSans.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <body>
         <JsonLd data={businessJsonLd()} />
         <a

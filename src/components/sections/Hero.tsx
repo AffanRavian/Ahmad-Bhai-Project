@@ -17,8 +17,8 @@ export function Hero() {
       <BreezeBands />
       <div className="mx-auto grid max-w-7xl gap-x-14 px-4 pt-5 pb-8 sm:px-8 sm:pb-12 lg:grid-cols-[5fr_6fr] lg:grid-rows-[auto_auto_1fr] lg:pt-16 lg:pb-24">
         <div className="sm:-order-2 lg:row-start-1">
-          <h1 className="text-display font-semibold tracking-tight text-balance">{home.heading}</h1>
-          <p className="mt-2 max-w-[36ch] lg:mt-6 lg:text-lead">{home.intro}</p>
+          <h1 className="text-display text-balance">{home.heading}</h1>
+          <p className="mt-2 max-w-[42ch] lg:mt-6 lg:text-lead">{home.intro}</p>
           <p className="mt-1 sm:hidden">
             {experience} {home.brandsShort}
           </p>
@@ -38,7 +38,7 @@ export function Hero() {
         <p className="mt-6 text-balance sm:hidden">
           {home.areasShort} {areaNames}.
         </p>
-        <p className="hidden max-w-[36ch] sm:-order-1 sm:mt-3 sm:block lg:row-start-2 lg:mt-5 lg:text-lead">
+        <p className="hidden max-w-[42ch] sm:-order-1 sm:mt-3 sm:block lg:row-start-2 lg:mt-5 lg:text-lead">
           {experience} {home.coverage} {areaNames}.
         </p>
       </div>

@@ -15,14 +15,10 @@ export function BookingSection({ children }: { children: ReactNode }) {
       <QuietBreeze />
       <div className="mx-auto grid max-w-7xl gap-x-14 gap-y-6 px-4 py-12 sm:px-8 lg:grid-cols-[2fr_3fr] lg:py-20">
         <div>
-          <h2
-            id={REQUEST_HEADING_ID}
-            tabIndex={-1}
-            className="text-section font-semibold outline-none"
-          >
+          <h2 id={REQUEST_HEADING_ID} tabIndex={-1} className="text-section outline-none">
             {text.heading}
           </h2>
-          <p className="mt-3 max-w-[34ch] lg:text-lead">{text.intro}</p>
+          <p className="mt-3 max-w-[40ch] lg:text-lead">{text.intro}</p>
           <p className="mt-10 hidden font-medium lg:block">{text.talkInstead}</p>
           <ContactButtons className="mt-3" />
         </div>

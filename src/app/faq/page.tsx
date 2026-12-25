@@ -21,7 +21,7 @@ export default function FaqPage() {
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-12 sm:px-8 lg:py-20">
           {faqGroups.map(({ heading, items }) => (
             <section key={heading}>
-              <h2 className="mb-4 text-title font-semibold">{heading}</h2>
+              <h2 className="mb-4 text-title">{heading}</h2>
               <QuestionList items={items} />
             </section>
           ))}

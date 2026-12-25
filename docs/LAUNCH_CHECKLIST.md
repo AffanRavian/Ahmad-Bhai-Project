@@ -6,7 +6,7 @@ Do these in order. Each step says which part of the [README](../README.md) expla
 
 - [ ] Real phone number, WhatsApp number, email, address and working hours
 - [ ] Link to the business's Google listing
-- [ ] The eight photos listed in `src/content/photos.ts`, with permission from anyone who can be recognised
+- [ ] Optional: your own photos of the technician and of repairs, with permission from anyone who can be recognised
 - [ ] Reviews copied word for word from the Google listing, or none
 - [ ] Answers to the three questions on the privacy page
 - [ ] The domain name, a VPS and the SMTP settings of the email account
@@ -15,7 +15,7 @@ Do these in order. Each step says which part of the [README](../README.md) expla
 
 - [ ] Replace the contact details (README: Replace the placeholders)
 - [ ] Finish the privacy page text and delete its draft mark
-- [ ] Swap the photos (README: Swap the photos)
+- [ ] Optional: add your own photos (README: Add your own photos)
 - [ ] Add the reviews, or leave the list empty (README: Add real reviews)
 - [ ] Read every page aloud once. Everything on it must be true
 - [ ] Run `npm run check:content`. It must say "No placeholders left."

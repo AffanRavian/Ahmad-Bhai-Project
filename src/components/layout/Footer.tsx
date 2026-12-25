@@ -31,15 +31,15 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-[2fr_1.4fr_1.2fr_1fr] lg:py-16">
         <div>
           <Image src={logo} alt={name} sizes="13rem" className="h-16 w-auto" />
-          <p className="mt-4 max-w-[26ch]">
+          <p className="mt-4 max-w-[31ch]">
             {areaNames}, {city}
           </p>
         </div>
         <div>
-          <h2 className="font-semibold">{footer.contact}</h2>
+          <h2 className="">{footer.contact}</h2>
           <ul className="mt-1">
             <li>
-              <a href={callLink(phone.value)} className={link}>
+              <a href={callLink(phone.value)} className={`${link} font-heading font-semibold`}>
                 {footer.phone}: {formatPhone(phone.value)}
               </a>
               <PlaceholderTag of={phone} />
@@ -60,7 +60,7 @@ export function Footer() {
         </div>
         {columns.map(({ heading, links }) => (
           <div key={heading}>
-            <h2 className="font-semibold">{heading}</h2>
+            <h2 className="">{heading}</h2>
             <ul className="mt-1">
               {links.map((item) => (
                 <li key={item.href}>

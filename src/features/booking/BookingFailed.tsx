@@ -21,7 +21,7 @@ export function BookingFailed({ reason, request }: BookingFailedProps) {
   const { failed } = bookingText;
   return (
     <div className="rounded-control border-2 border-error bg-white p-5 sm:col-span-2">
-      <h3 ref={heading} tabIndex={-1} className="text-lead font-semibold outline-none">
+      <h3 ref={heading} tabIndex={-1} className="text-lead outline-none">
         {failed[reason].heading}
       </h3>
       <p className="mt-1">{failed[reason].text}</p>

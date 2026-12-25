@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ContactButtons } from "@/components/sections/ContactButtons";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { Icon } from "@/components/ui/Icon";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { areas } from "@/content/areas";
 import { areasPage } from "@/content/pages";
@@ -22,9 +21,8 @@ export default function AreasPage() {
           {areas.map(({ slug, name }) => (
             <li
               key={slug}
-              className="flex items-center gap-4 py-5 text-section font-semibold lg:py-8 lg:text-display"
+              className="py-5 font-heading text-section font-bold lg:py-8 lg:text-display"
             >
-              <Icon name="pin" className="size-8 lg:size-12" />
               {name}
             </li>
           ))}
@@ -37,17 +35,14 @@ export default function AreasPage() {
       >
         <div>
           <SectionHeading id="address">{address.heading}</SectionHeading>
-          <ul className="mt-6 grid gap-3">
+          <ul className="mt-6 grid list-disc gap-2 pl-5 marker:text-sea">
             {address.items.map((item) => (
-              <li key={item} className="flex gap-3">
-                <Icon name="check" className="mt-1 size-5 text-sea" />
-                {item}
-              </li>
+              <li key={item}>{item}</li>
             ))}
           </ul>
         </div>
         <div className="self-start rounded-panel bg-mist p-6 lg:p-8">
-          <h2 className="text-title font-semibold">{elsewhere.heading}</h2>
+          <h2 className="text-title">{elsewhere.heading}</h2>
           <p className="mt-2">{elsewhere.text}</p>
           <ContactButtons className="mt-5" />
         </div>

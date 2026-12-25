@@ -29,8 +29,9 @@ export async function GET(_: Request, { params }: RouteContext<"/social/[name]">
   const page = sitePages.find(({ path }) => socialImageName(path) === name);
   if (!page) return new Response(null, { status: 404 });
 
-  const [font, logo] = await Promise.all([
-    readFile(join(process.cwd(), "src/assets/Rubik-SemiBold.ttf")),
+  const [headingFont, textFont, logo] = await Promise.all([
+    readFile(join(process.cwd(), "src/assets/BarlowSemiCondensed-SemiBold.ttf")),
+    readFile(join(process.cwd(), "src/assets/SourceSans3-Regular.ttf")),
     readFile(join(process.cwd(), "public/brand/logo-full.png")),
   ]);
 
@@ -45,7 +46,7 @@ export async function GET(_: Request, { params }: RouteContext<"/social/[name]">
         padding: 72,
         background: colours.mist,
         color: colours.ink,
-        fontFamily: "Rubik",
+        fontFamily: "Source Sans 3",
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -58,12 +59,26 @@ export async function GET(_: Request, { params }: RouteContext<"/social/[name]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img alt="" src={asDataUrl("image/png", logo)} width={362} height={120} />
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-        <div style={{ display: "flex", maxWidth: 1000, fontSize: 76, lineHeight: 1.08 }}>
+        <div
+          style={{
+            display: "flex",
+            maxWidth: 1000,
+            fontFamily: "Barlow Semi Condensed",
+            fontSize: 92,
+            lineHeight: 1.02,
+          }}
+        >
           {page.heading}
         </div>
-        <div style={{ display: "flex", fontSize: 32 }}>{`${areaNames}, ${business.city}`}</div>
+        <div style={{ display: "flex", fontSize: 36 }}>{`${areaNames}, ${business.city}`}</div>
       </div>
     </div>,
-    { ...socialImageSize, fonts: [{ name: "Rubik", data: font, weight: 600 }] },
+    {
+      ...socialImageSize,
+      fonts: [
+        { name: "Barlow Semi Condensed", data: headingFont, weight: 600 },
+        { name: "Source Sans 3", data: textFont, weight: 400 },
+      ],
+    },
   );
 }

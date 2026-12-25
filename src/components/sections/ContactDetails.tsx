@@ -50,7 +50,7 @@ export function ContactDetails() {
             {label}
             <PlaceholderTag of={fact} />
           </dt>
-          <dd className="text-lead font-medium wrap-anywhere lg:text-title">
+          <dd className="font-heading text-title font-semibold wrap-anywhere">
             {href ? (
               <a
                 href={href}

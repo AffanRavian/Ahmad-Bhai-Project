@@ -18,11 +18,12 @@
     "check:content": "node scripts/check-content.ts",
     "test:e2e": "playwright test",
     "build:icons": "node scripts/build-icons.ts",
-    "build:placeholders": "node scripts/build-placeholder-photos.ts",
+    "build:photos": "node scripts/build-photos.ts",
     "screenshots": "node e2e/screenshots.ts",
     "screenshots:booking": "node e2e/booking-screenshots.ts"
   },
   "dependencies": {
+    "@phosphor-icons/react": "2.1.10",
     "next": "16.5.3",
     "nodemailer": "11.1.0",
     "react": "19.3.1",

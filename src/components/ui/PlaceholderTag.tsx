@@ -6,7 +6,7 @@ import { isDevelopment } from "@/lib/placeholders";
 export function PlaceholderTag({ of }: { of: Placeholder }) {
   if (!isDevelopment || !of.isPlaceholder) return null;
   return (
-    <span className="ml-2 inline-block bg-sun px-1.5 text-small font-medium text-ink">
+    <span className="ml-2 inline-block bg-sun px-1.5 font-sans text-small font-medium text-ink">
       {site.placeholderTag}
     </span>
   );

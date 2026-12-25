@@ -1,74 +1,93 @@
 import type { Photo } from "./types";
 
 type PhotoName =
-  | "technicianAtWork"
-  | "acRepair"
-  | "splitUnit"
-  | "windowUnit"
-  | "ductedUnit"
-  | "fridgeSeal"
+  | "acGauges"
+  | "acCoil"
+  | "acWall"
+  | "acSplit"
+  | "acWindow"
+  | "acDucted"
+  | "fridge"
+  | "fridgeSmall"
   | "washingMachine"
-  | "technicianPortrait";
+  | "washingMachineSmall"
+  | "appliancePanel";
 
 /**
- * To use a real photo: save it in public/photos at the size below, change `src`, describe the
- * photo in `alt`, and delete `isPlaceholder`. The layout keeps its shape.
+ * Free stock photos, listed in docs/PHOTO_CREDITS.md. Never describe them as our team or our work.
+ * `alt` says only what can be seen.
  */
 export const photos: Record<PhotoName, Photo> = {
-  technicianAtWork: {
-    src: "/photos/technician-at-work.svg",
-    alt: "Photo: technician working on an appliance in a customer's home",
-    width: 1600,
-    height: 1200,
-    isPlaceholder: true,
+  acGauges: {
+    src: "/photos/ac-gauges.jpg",
+    alt: "A man holding pressure gauges beside the outdoor unit of an AC",
+    width: 2000,
+    height: 1125,
   },
-  acRepair: {
-    src: "/photos/ac-repair.svg",
-    alt: "Photo: technician repairing a split AC",
-    width: 1600,
-    height: 1000,
-    isPlaceholder: true,
+  acCoil: {
+    src: "/photos/ac-coil.jpg",
+    alt: "A hand holding the tip of a leak detector against the pipes of an AC",
+    width: 1200,
+    height: 900,
   },
-  splitUnit: {
-    src: "/photos/split-unit.svg",
-    alt: "Photo: split AC unit on a wall",
+  acWall: {
+    src: "/photos/ac-wall.jpg",
+    alt: "A split AC on a wall, with its pipe cover running down",
     width: 1600,
     height: 1000,
-    isPlaceholder: true,
   },
-  windowUnit: {
-    src: "/photos/window-unit.svg",
-    alt: "Photo: window AC unit",
+  acSplit: {
+    src: "/photos/ac-split.jpg",
+    alt: "A split AC high on the wall of a living room",
+    width: 1600,
+    height: 1000,
+  },
+  acWindow: {
+    src: "/photos/ac-window.jpg",
+    alt: "A window AC fitted under a raised window blind",
     width: 1200,
     height: 1200,
-    isPlaceholder: true,
   },
-  ductedUnit: {
-    src: "/photos/ducted-unit.svg",
-    alt: "Photo: ceiling vent of a ducted AC",
+  acDucted: {
+    src: "/photos/ac-ducted.jpg",
+    alt: "A hand on the grille of a large air vent in a ceiling",
     width: 1200,
     height: 1200,
-    isPlaceholder: true,
   },
-  fridgeSeal: {
-    src: "/photos/fridge-seal.svg",
-    alt: "Photo: technician checking a fridge door seal",
-    width: 1200,
-    height: 1500,
-    isPlaceholder: true,
+  fridge: {
+    src: "/photos/fridge.jpg",
+    alt: "A steel fridge with double doors in a white kitchen",
+    width: 840,
+    height: 1050,
+  },
+  fridgeSmall: {
+    src: "/photos/fridge-small.jpg",
+    alt: "The doors of a steel fridge in a white kitchen",
+    width: 800,
+    height: 500,
   },
   washingMachine: {
-    src: "/photos/washing-machine.svg",
-    alt: "Photo: technician repairing a washing machine",
+    src: "/photos/washing-machine.jpg",
+    alt: "Two grey front-load machines beside a sink in a laundry room",
     width: 1600,
     height: 1000,
-    isPlaceholder: true,
   },
-  technicianPortrait: {
-    src: "/photos/technician-portrait.svg",
-    alt: "Photo: portrait of the technician",
-    width: 1200,
-    height: 1500,
-    isPlaceholder: true,
+  washingMachineSmall: {
+    src: "/photos/washing-machine-small.jpg",
+    alt: "The round doors of two grey front-load machines",
+    width: 800,
+    height: 500,
+  },
+  appliancePanel: {
+    src: "/photos/appliance-panel.jpg",
+    alt: "Two hands lifting a metal panel off an appliance",
+    width: 1400,
+    height: 875,
   },
 };
+
+/**
+ * The business's own photos. A place without a photo closes up by itself. To fill one, see "Add your
+ * own photos" in the README.
+ */
+export const ownPhotos: { technicianAtWork?: Photo; technicianPortrait?: Photo } = {};

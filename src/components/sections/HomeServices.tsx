@@ -1,16 +1,17 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ApplianceDrawing } from "@/components/ui/ApplianceDrawing";
 import { ArrowLink } from "@/components/ui/ArrowLink";
-import { Icon } from "@/components/ui/Icon";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { home } from "@/content/home";
+import { photos } from "@/content/photos";
+import type { Photo } from "@/content/types";
 import { findService, servicePath } from "@/lib/services";
 
 const HEADING_ID = "home-services";
 const acRepair = findService("ac-repair");
 const appliances = [
-  { service: findService("fridge-repair"), drawing: "fridge" },
-  { service: findService("washing-machine-repair"), drawing: "washing-machine" },
+  { service: findService("fridge-repair"), photo: photos.fridge },
+  { service: findService("washing-machine-repair"), photo: photos.washingMachineSmall },
 ] as const;
 const planned = [findService("ac-installation"), findService("annual-service-contracts")];
 
@@ -27,34 +28,40 @@ export function HomeServices() {
       </div>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-[7fr_5fr] lg:gap-5">
-        <article className="relative flex flex-col justify-between gap-10 rounded-panel bg-sea p-6 text-white transition-colors hover:bg-sea-deep sm:col-span-2 lg:col-span-1 lg:row-span-2 lg:p-10">
-          <div>
-            <h3 className="text-section font-semibold">
+        <article className="relative flex flex-col overflow-hidden rounded-panel bg-sea text-white transition-colors hover:bg-sea-deep sm:col-span-2 lg:col-span-1 lg:row-span-2">
+          <div className="p-6 lg:p-10">
+            <h3 className="text-section">
               <Link href={servicePath(acRepair.slug)} className={cardLink}>
                 {acRepair.name}
               </Link>
             </h3>
-            <p className="mt-2 max-w-[34ch] lg:text-lead">{acRepair.summary}</p>
-            <ul className="mt-5 grid gap-1">
+            <p className="mt-2 max-w-[40ch] lg:text-lead">{acRepair.summary}</p>
+            <ul className="mt-4 grid list-disc gap-1 pl-5">
               {acRepair.covers.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <Icon name="check" />
-                  {item}
-                </li>
+                <li key={item}>{item}</li>
               ))}
             </ul>
           </div>
-          <ApplianceDrawing name="ac" onDark className="h-20 self-end lg:h-36" />
+          <CardPhoto
+            photo={photos.acCoil}
+            sizes="(min-width: 64rem) 42rem, 100vw"
+            className="min-h-64 grow lg:min-h-80"
+            position="object-[50%_35%]"
+          />
         </article>
 
-        {appliances.map(({ service, drawing }) => (
+        {appliances.map(({ service, photo }) => (
           <article
             key={service.slug}
-            className="relative flex items-center gap-5 rounded-panel bg-mist p-6 transition-colors hover:bg-breeze-quiet sm:flex-col sm:items-start lg:flex-row lg:items-center lg:p-8"
+            className="relative flex overflow-hidden rounded-panel bg-mist transition-colors hover:bg-breeze-quiet sm:flex-col lg:min-h-64 lg:flex-row"
           >
-            <ApplianceDrawing name={drawing} className="h-16 lg:h-24" />
-            <div>
-              <h3 className="text-title font-semibold">
+            <CardPhoto
+              photo={photo}
+              sizes="(min-width: 64rem) 14rem, (min-width: 40rem) 50vw, 40vw"
+              className="w-2/5 shrink-0 sm:h-48 sm:w-full lg:h-auto lg:w-2/5"
+            />
+            <div className="self-center p-5 sm:self-start lg:self-center lg:p-7">
+              <h3 className="text-title">
                 <Link href={servicePath(service.slug)} className={cardLink}>
                   {service.name}
                 </Link>
@@ -76,5 +83,22 @@ export function HomeServices() {
         ))}
       </div>
     </Section>
+  );
+}
+
+type CardPhotoProps = { photo: Photo; sizes: string; className: string; position?: string };
+
+/** Fills its part of the card, whatever the length of the text beside it. */
+function CardPhoto({ photo, sizes, className, position = "" }: CardPhotoProps) {
+  return (
+    <div className={`relative ${className}`}>
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        fill
+        sizes={sizes}
+        className={`object-cover ${position}`}
+      />
+    </div>
   );
 }

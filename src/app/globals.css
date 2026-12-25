@@ -22,23 +22,28 @@
   /* On every page except the home hero the bands are only a hint. */
   --color-breeze-quiet: #dbebee;
 
-  --font-sans: var(--font-rubik), system-ui, sans-serif;
+  /* Barlow for headings, buttons and the phone number. Source Sans for everything else. */
+  --font-heading: var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-source-sans), system-ui, sans-serif;
 
   --text-*: initial;
-  --text-small: 0.9375rem;
-  --text-small--line-height: 1.45;
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.6;
-  --text-lead: 1.25rem;
-  --text-lead--line-height: 1.5;
-  --text-title: 1.5rem;
-  --text-title--line-height: 1.25;
-  --text-section: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
-  --text-section--line-height: 1.15;
-  --text-display: clamp(1.75rem, 0.95rem + 3.3vw, 3.75rem);
-  --text-display--line-height: 1.08;
+  --text-small: 1rem;
+  --text-small--line-height: 1.4;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.5;
+  --text-button: 1.125rem;
+  --text-button--line-height: 1.25;
+  --text-lead: 1.3125rem;
+  --text-lead--line-height: 1.45;
+  --text-title: 1.625rem;
+  --text-title--line-height: 1.2;
+  --text-section: clamp(2rem, 1.6rem + 1.7vw, 3rem);
+  --text-section--line-height: 1.1;
+  --text-display: clamp(2rem, 1.05rem + 3.9vw, 4.5rem);
+  --text-display--line-height: 1.02;
 
   --radius-*: initial;
+  --radius-photo: 0.5rem;
   --radius-control: 0.875rem;
   --radius-panel: 1.75rem;
 
@@ -83,6 +88,13 @@
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
   }
 
   :focus-visible {

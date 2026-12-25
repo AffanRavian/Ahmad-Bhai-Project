@@ -6,7 +6,7 @@ Going live for the first time? Follow [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHE
 
 - [Run it on your computer](#run-it-on-your-computer)
 - [Replace the placeholders](#replace-the-placeholders)
-- [Swap the photos](#swap-the-photos)
+- [Add your own photos](#add-your-own-photos)
 - [Add real reviews](#add-real-reviews)
 - [Set up email](#set-up-email)
 - [Put it on a server](#put-it-on-a-server)
@@ -54,29 +54,30 @@ A placeholder is a value nobody has confirmed. On your computer each unconfirmed
 | ---------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------- |
 | Phone, WhatsApp, email, address, hours, map location | `src/content/business.ts` | Phone numbers start with `+966` and have no spaces                            |
 | Privacy page                                         | `src/content/pages.ts`    | Answer the draft questions in the text of `privacyPage`, then delete the mark |
-| Photos                                               | `src/content/photos.ts`   | See [Swap the photos](#swap-the-photos)                                       |
 | Reviews and the Google listing                       | `src/content/reviews.ts`  | See [Add real reviews](#add-real-reviews)                                     |
 
 If a logo in `public/brand/` changes, also run `npm run build:icons`.
 
-## Swap the photos
+## Add your own photos
 
-1. Export the photo as a `.jpg` or `.webp`, in the shape given for it in `src/content/photos.ts`. For example, 1600 by 1000 pixels.
-2. Save it in `public/photos/`, for example `public/photos/ac-repair.jpg`.
-3. In `src/content/photos.ts`, change `src` to the new file, describe what the photo shows in `alt`, and delete `isPlaceholder: true`:
+The site uses free stock photos, listed in [docs/PHOTO_CREDITS.md](docs/PHOTO_CREDITS.md). They are not of this business, so never describe them as your team or your work. Real photos are better: ask anyone who can be recognised in them, and remove location data first (on Windows, right-click the file, then Properties, Details, "Remove Properties and Personal Information").
 
-   ```ts
-   acRepair: {
-     src: "/photos/ac-repair.jpg",
-     alt: "Technician cleaning the filter of a split AC",
-     width: 1600,
-     height: 1000,
-   },
-   ```
+Save a photo as a `.jpg` of about 1600 pixels wide in `public/photos/`. Then edit `src/content/photos.ts`.
 
-4. Delete the old `.svg` file.
+**A photo of the technician** has two places waiting, both closed up until you fill them: beside the experience text on the home page (`technicianAtWork`, 1600 by 1200) and on the About page (`technicianPortrait`, 1200 by 1500). Fill one or both:
 
-Use your own photos, and ask anyone who can be recognised in them. Remove location data before you save them: on Windows, right-click the file, then Properties, Details, "Remove Properties and Personal Information".
+```ts
+export const ownPhotos: { technicianAtWork?: Photo; technicianPortrait?: Photo } = {
+  technicianPortrait: {
+    src: "/photos/technician.jpg",
+    alt: "What the photo shows",
+    width: 1200,
+    height: 1500,
+  },
+};
+```
+
+**To replace a stock photo**, change its `src`, `alt`, `width` and `height` in the same file. Keep the same shape, then delete the old file and its line in the credits.
 
 ## Add real reviews
 
@@ -276,6 +277,7 @@ To catch emails in this mode, also run `docker compose -f compose.dev.yaml up ma
 | `npm run screenshots -- <folder>`         | Saves screenshots of the running site                                                   |
 | `npm run screenshots:booking -- <folder>` | Saves every state of the booking form and the received email. Needs the test copy below |
 | `npm run build:icons`                     | Rebuilds the favicon and app icons after a logo change                                  |
+| `npm run build:photos`                    | Crops the originals in `photos-to-add/` (not in git) into `public/photos/`              |
 | `npm run format`                          | Formats every file (`format:check` only reports)                                        |
 | `npm run check:content`                   | Lists the remaining placeholders and exits with an error if there are any               |
 
@@ -333,7 +335,7 @@ src/components/service-pages/  the section that is unique to each service
 src/features/  the problem picker and the booking form
 src/content/   all business text and contact details
 src/lib/       environment validation, search engine data, security policy, small helpers
-scripts/       the placeholder check
+scripts/       the placeholder check, icon and photo export
 public/brand/  logo files
 docs/          launch checklist, HCI and SEO summary, screenshots
 ```

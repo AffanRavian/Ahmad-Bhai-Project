@@ -23,10 +23,8 @@ export function PageHeader({ heading, intro, trail, children, aside }: PageHeade
       >
         <div>
           {trail && <Breadcrumbs trail={trail} />}
-          <h1 className="mt-3 max-w-[18ch] text-display font-semibold tracking-tight text-balance lg:mt-6">
-            {heading}
-          </h1>
-          <p className="mt-3 max-w-[46ch] lg:mt-6 lg:text-lead">{intro}</p>
+          <h1 className="mt-3 max-w-[21ch] text-display text-balance lg:mt-6">{heading}</h1>
+          <p className="mt-3 max-w-[54ch] lg:mt-6 lg:text-lead">{intro}</p>
           {children}
         </div>
         {aside}

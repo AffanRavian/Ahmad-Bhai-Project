@@ -15,5 +15,6 @@ compose*.yaml
 .dockerignore
 README.md
 docs
+photos-to-add
 e2e
 playwright.config.ts

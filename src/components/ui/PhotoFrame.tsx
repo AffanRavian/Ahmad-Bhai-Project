@@ -15,7 +15,7 @@ export function PhotoFrame({ photo, sizes, className = "", preload }: PhotoFrame
       sizes={sizes}
       preload={preload}
       style={{ aspectRatio: `${width} / ${height}` }}
-      className={`h-auto w-full rounded-panel object-cover ${className}`}
+      className={`h-auto w-full rounded-photo object-cover ${className}`}
     />
   );
 }

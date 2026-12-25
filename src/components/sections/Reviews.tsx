@@ -53,7 +53,11 @@ function Stars({ rating }: { rating: number }) {
   return (
     <p role="img" aria-label={reviewsText.rating(rating)} className="flex gap-0.5">
       {[1, 2, 3, 4, 5].map((star) => (
-        <Icon key={star} name="star" className={`size-5 ${star <= rating ? "fill-sun" : ""}`} />
+        <Icon
+          key={star}
+          name="star"
+          className={`size-5 ${star <= rating ? "text-ink" : "text-line"}`}
+        />
       ))}
     </p>
   );

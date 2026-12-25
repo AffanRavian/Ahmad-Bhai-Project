@@ -28,7 +28,7 @@ export default function PrivacyPage() {
           <div className="grid max-w-[68ch] gap-10">
             {sections.map((section) => (
               <section key={section.heading}>
-                <h2 className="text-title font-semibold">{section.heading}</h2>
+                <h2 className="text-title">{section.heading}</h2>
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph} className="mt-3">
                     {paragraph}

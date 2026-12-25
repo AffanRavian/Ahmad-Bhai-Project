@@ -13,17 +13,17 @@ export function AcInstallationSection() {
     <Section tone="white" labelledBy={HEADING_ID}>
       <SectionHeading id={HEADING_ID}>{heading}</SectionHeading>
       <article className="mt-8 grid items-center gap-x-14 gap-y-5 lg:mt-12 lg:grid-cols-[3fr_2fr]">
-        <PhotoFrame photo={photos.splitUnit} sizes="(min-width: 64rem) 44rem, 100vw" />
+        <PhotoFrame photo={photos.acSplit} sizes="(min-width: 64rem) 44rem, 100vw" />
         <div>
-          <h3 className="text-title font-semibold">{split.title}</h3>
-          <p className="mt-2 max-w-[44ch]">{split.text}</p>
+          <h3 className="text-title">{split.title}</h3>
+          <p className="mt-2 max-w-[52ch]">{split.text}</p>
           <Detail label={detailLabel} text={split.detail} />
         </div>
       </article>
       <div className="mt-12 grid gap-x-14 gap-y-12 sm:grid-cols-2 lg:mt-16">
         {[
-          { type: windowUnit, photo: photos.windowUnit },
-          { type: ducted, photo: photos.ductedUnit },
+          { type: windowUnit, photo: photos.acWindow },
+          { type: ducted, photo: photos.acDucted },
         ].map(({ type, photo }) => (
           <article key={type.title} className="grid content-start gap-5 xl:grid-cols-2">
             <PhotoFrame
@@ -31,7 +31,7 @@ export function AcInstallationSection() {
               sizes="(min-width: 80rem) 18rem, (min-width: 40rem) 45vw, 100vw"
             />
             <div>
-              <h3 className="text-title font-semibold">{type.title}</h3>
+              <h3 className="text-title">{type.title}</h3>
               <p className="mt-2">{type.text}</p>
               <Detail label={detailLabel} text={type.detail} />
             </div>

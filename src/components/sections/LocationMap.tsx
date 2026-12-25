@@ -22,7 +22,7 @@ export function LocationMap({ location }: { location: string }) {
         />
       ) : (
         <div className="p-5 text-center">
-          <p className="max-w-[32ch]">{text}</p>
+          <p className="max-w-[38ch]">{text}</p>
           <Button variant="outline" className="mt-4" onClick={() => setIsShown(true)}>
             <Icon name="pin" />
             {button}

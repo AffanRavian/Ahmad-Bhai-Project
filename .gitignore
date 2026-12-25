@@ -14,3 +14,6 @@ test-results/
 
 # The copy of the project sent to the server (see README)
 *.bundle
+
+# Full-size stock photos; only the optimised copies in public/photos are committed
+photos-to-add/

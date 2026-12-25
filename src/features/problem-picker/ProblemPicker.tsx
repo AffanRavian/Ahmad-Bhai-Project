@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { ApplianceDrawing } from "@/components/ui/ApplianceDrawing";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Icon } from "@/components/ui/Icon";
+import { photos } from "@/content/photos";
+import type { Photo } from "@/content/types";
 import { appliances, pickerText, type Appliance } from "@/content/problem-picker";
 import { site } from "@/content/site";
 import { PICKER_HEADING_ID, REQUEST_HEADING_ID } from "@/lib/anchors";
@@ -18,10 +20,13 @@ const PROGRESS_ID = "picker-progress";
  * Cooling is the heart of the business, so its choice is the largest. The narrowest phones have
  * room for two tiles beside each other, so there the last one gets its own line.
  */
-const choices: Record<Appliance["id"], { layout: "wide" | "tile" | "lastTile"; place?: string }> = {
-  ac: { layout: "wide", place: "col-span-full" },
-  fridge: { layout: "tile" },
-  "washing-machine": { layout: "tile" },
+const choices: Record<
+  Appliance["id"],
+  { layout: "wide" | "tile" | "lastTile"; place?: string; photo?: Photo }
+> = {
+  ac: { layout: "wide", place: "col-span-full", photo: photos.acWall },
+  fridge: { layout: "tile", photo: photos.fridgeSmall },
+  "washing-machine": { layout: "tile", photo: photos.washingMachineSmall },
   other: { layout: "lastTile", place: "max-[23.5rem]:col-span-full" },
 };
 
@@ -53,7 +58,7 @@ export function ProblemPicker() {
         id={PICKER_HEADING_ID}
         tabIndex={-1}
         aria-describedby={PROGRESS_ID}
-        className="mt-1 text-title font-semibold outline-none lg:mt-2 lg:text-section"
+        className="mt-1 text-title outline-none lg:mt-2 lg:text-section"
       >
         {questions[step]}
       </h2>
@@ -70,14 +75,13 @@ export function ProblemPicker() {
                 isCurrent={id === appliance?.id}
                 onClick={() => dispatch({ type: "chooseAppliance", id })}
               >
-                <ApplianceDrawing
-                  name={id}
-                  className={choices[id].layout === "wide" ? "h-14 lg:h-26" : undefined}
-                />
-                <span>
+                <ChoicePicture photo={choices[id].photo} isWide={choices[id].layout === "wide"} />
+                <span
+                  className={choices[id].layout === "wide" ? "px-4 py-2 lg:px-6" : "p-2 lg:p-4"}
+                >
                   {label}
                   {hint && (
-                    <span className="block text-small font-normal text-balance lg:text-body">
+                    <span className="block font-sans text-small font-normal text-balance lg:text-body">
                       {hint}
                     </span>
                   )}
@@ -106,16 +110,13 @@ export function ProblemPicker() {
 
       {step === 3 && appliance && problem && (
         <div className="mt-4 lg:mt-6">
-          <div className="flex items-center gap-4">
-            <ApplianceDrawing name={appliance.id} />
-            <p>
-              <span className="block text-small text-ink-soft">{pickerText.yourAnswers}</span>
-              <span className="font-medium">
-                {appliance.label}: {problem.label}
-              </span>
-            </p>
-          </div>
-          <p className="mt-5 max-w-[34ch] text-lead">{problem.reply}</p>
+          <p>
+            <span className="block text-small text-ink-soft">{pickerText.yourAnswers}</span>
+            <span className="font-semibold">
+              {appliance.label}: {problem.label}
+            </span>
+          </p>
+          <p className="mt-5 max-w-[40ch] text-lead">{problem.reply}</p>
           <ButtonLink
             href={`#${REQUEST_HEADING_ID}`}
             variant="primary"
@@ -131,10 +132,9 @@ export function ProblemPicker() {
           {step > 1 && (
             <Button
               variant="quiet"
-              className="-ml-3"
+              className="-ml-5"
               onClick={() => dispatch({ type: "goTo", step: step === 3 ? 2 : 1 })}
             >
-              <Icon name="arrow-left" />
               {pickerText.back}
             </Button>
           )}
@@ -145,11 +145,40 @@ export function ProblemPicker() {
               onClick={() => dispatch({ type: "goTo", step: step === 1 ? 2 : 3 })}
             >
               {pickerText.next}
-              <Icon name="arrow-right" />
             </Button>
           )}
         </div>
       )}
     </GlassPanel>
+  );
+}
+
+/** The label beside it already names the appliance, so the photo has no text of its own. */
+function ChoicePicture({ photo, isWide }: { photo: Photo | undefined; isWide: boolean }) {
+  if (!photo) {
+    // As tall as the photos beside it, so the labels line up.
+    return (
+      <span className="p-2 pb-0 min-[23.5rem]:h-15 lg:h-24 lg:p-4 lg:pb-0">
+        <Icon name="wrench" className="size-8 text-sea lg:size-10" />
+      </span>
+    );
+  }
+  return (
+    <span
+      className={`relative block overflow-hidden ${
+        isWide
+          ? "w-1/2 self-stretch rounded-r-[calc(var(--radius-control)-1px)]"
+          : "h-15 w-full rounded-t-[calc(var(--radius-control)-1px)] lg:h-24"
+      }`}
+    >
+      <Image
+        src={photo.src}
+        alt=""
+        fill
+        loading="eager"
+        sizes={isWide ? "(min-width: 64rem) 18rem, 45vw" : "(min-width: 64rem) 11rem, 30vw"}
+        className="object-cover"
+      />
+    </span>
   );
 }
