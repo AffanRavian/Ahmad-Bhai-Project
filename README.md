@@ -316,7 +316,7 @@ The form accepts 60 requests an hour in total and one browser uses about 25, so 
 
 ### Environment variables
 
-Copy `.env.example` to `.env`. It is ignored by git and by Docker builds. The server refuses to start if a value is missing or wrong, and names the variable.
+Copy `.env.example` to `.env`. It is ignored by git and by Docker builds. The build fails if `SITE_URL` is missing or wrong. If an email setting is missing or wrong, the pages still work, but the booking form tells visitors to call or use WhatsApp, and the log names the variable.
 
 | Variable                                                                                                                      | When it is read | After a change |
 | ----------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------- |
