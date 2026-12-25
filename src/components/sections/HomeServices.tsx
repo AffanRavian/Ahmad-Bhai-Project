@@ -4,20 +4,72 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { home } from "@/content/home";
 import { photos } from "@/content/photos";
-import type { Photo } from "@/content/types";
+import type { Photo, ServiceSlug } from "@/content/types";
 import { findService, servicePath } from "@/lib/services";
 
 const HEADING_ID = "home-services";
-const acRepair = findService("ac-repair");
-const appliances = [
-  { service: findService("fridge-repair"), photo: photos.fridge },
-  { service: findService("washing-machine-repair"), photo: photos.washingMachineSmall },
-] as const;
-const planned = [findService("ac-installation"), findService("annual-service-contracts")];
 
-/** Stretches a link over its whole card, so the card is one large target with one name. */
-const cardLink =
-  "inline-flex min-h-11 items-center after:absolute after:inset-0 after:rounded-panel";
+/**
+ * On phones: the main service as a large card, the others as short rows with the photo at the side.
+ * On wide screens: the main service at double size, then two cards of different widths around it.
+ */
+const layouts = {
+  main: {
+    card: "flex-col bg-sea text-white sm:col-span-2 lg:row-span-2",
+    photo: "h-52 sm:h-80 lg:h-auto lg:min-h-96 lg:grow",
+    text: "p-5 lg:p-8",
+    name: "text-section",
+    summary: "lg:text-lead",
+    link: "text-white",
+    focus: "focus-visible:outline-white",
+    sizes: "(min-width: 64rem) 40rem, 100vw",
+  },
+  row: {
+    card: "bg-mist sm:col-span-2",
+    photo: "w-2/5 shrink-0 lg:w-1/2",
+    text: "self-center p-4 sm:p-7",
+    name: "text-title",
+    summary: "",
+    link: "text-sea",
+    focus: "",
+    sizes: "(min-width: 80rem) 38rem, (min-width: 64rem) 25vw, 40vw",
+  },
+  card: {
+    card: "bg-mist sm:flex-col",
+    photo: "w-2/5 shrink-0 sm:h-44 sm:w-full",
+    text: "self-center p-4 sm:self-start sm:p-6",
+    name: "text-title",
+    summary: "",
+    link: "text-sea",
+    focus: "",
+    sizes: "(min-width: 64rem) 19rem, (min-width: 40rem) 50vw, 40vw",
+  },
+};
+
+const cards: {
+  slug: ServiceSlug;
+  layout: keyof typeof layouts;
+  photo: Photo;
+  wide?: string;
+  position?: string;
+}[] = [
+  { slug: "ac-repair", layout: "main", photo: photos.homeAcRepair },
+  {
+    slug: "ac-installation",
+    layout: "row",
+    photo: photos.homeAcInstallation,
+    position: "object-top",
+  },
+  { slug: "fridge-repair", layout: "card", photo: photos.homeFridge },
+  { slug: "washing-machine-repair", layout: "card", photo: photos.homeWashingMachine },
+  {
+    slug: "annual-service-contracts",
+    layout: "row",
+    photo: photos.homeContracts,
+    position: "object-top-left",
+    wide: "lg:col-span-4 lg:min-h-64",
+  },
+];
 
 export function HomeServices() {
   return (
@@ -27,78 +79,46 @@ export function HomeServices() {
         <ArrowLink href="/services">{home.services.allLink}</ArrowLink>
       </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-[7fr_5fr] lg:gap-5">
-        <article className="relative flex flex-col overflow-hidden rounded-panel bg-sea text-white transition-colors hover:bg-sea-deep sm:col-span-2 lg:col-span-1 lg:row-span-2">
-          <div className="p-6 lg:p-10">
-            <h3 className="text-section">
-              <Link href={servicePath(acRepair.slug)} className={cardLink}>
-                {acRepair.name}
-              </Link>
-            </h3>
-            <p className="mt-2 max-w-[40ch] lg:text-lead">{acRepair.summary}</p>
-            <ul className="mt-4 grid list-disc gap-1 pl-5">
-              {acRepair.covers.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <CardPhoto
-            photo={photos.acCoil}
-            sizes="(min-width: 64rem) 42rem, 100vw"
-            className="min-h-64 grow lg:min-h-80"
-            position="object-[50%_35%]"
-          />
-        </article>
-
-        {appliances.map(({ service, photo }) => (
-          <article
-            key={service.slug}
-            className="relative flex overflow-hidden rounded-panel bg-mist transition-colors hover:bg-breeze-quiet sm:flex-col lg:min-h-64 lg:flex-row"
-          >
-            <CardPhoto
-              photo={photo}
-              sizes="(min-width: 64rem) 14rem, (min-width: 40rem) 50vw, 40vw"
-              className="w-2/5 shrink-0 sm:h-48 sm:w-full lg:h-auto lg:w-2/5"
-            />
-            <div className="self-center p-5 sm:self-start lg:self-center lg:p-7">
-              <h3 className="text-title">
-                <Link href={servicePath(service.slug)} className={cardLink}>
-                  {service.name}
-                </Link>
-              </h3>
-              <p className="mt-1">{service.summary}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <div className="mt-8 grid gap-x-14 gap-y-6 md:grid-cols-2 lg:mt-12">
-        {planned.map(({ slug, name, summary }) => (
-          <div key={slug} className="border-t-2 border-ink pt-4">
-            <h3 className="text-lead">
-              <ArrowLink href={servicePath(slug)}>{name}</ArrowLink>
-            </h3>
-            <p>{summary}</p>
-          </div>
-        ))}
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-8 lg:grid-cols-4 lg:gap-5">
+        {cards.map(({ slug, layout, photo, wide = "", position = "" }) => {
+          const { name, summary } = findService(slug);
+          const style = layouts[layout];
+          return (
+            <article
+              key={slug}
+              className={`group relative flex overflow-hidden rounded-panel ${style.card} ${wide}`}
+            >
+              <div className={`relative overflow-hidden ${style.photo}`}>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes={style.sizes}
+                  className={`object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105 ${position}`}
+                />
+              </div>
+              <div className={style.text}>
+                <h3 className={style.name}>
+                  {/* Stretched over the card, so the card is one large target with one name. */}
+                  <Link
+                    href={servicePath(slug)}
+                    className={`inline-flex min-h-11 items-center after:absolute after:inset-0 after:rounded-panel ${style.focus}`}
+                  >
+                    {name}
+                  </Link>
+                </h3>
+                <p className={`mt-1 max-w-[44ch] ${style.summary}`}>{summary}</p>
+                <span
+                  aria-hidden="true"
+                  className={`mt-2 inline-block font-semibold underline decoration-1 underline-offset-4 group-hover:decoration-2 ${style.link}`}
+                >
+                  {home.services.cardLink}
+                </span>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </Section>
-  );
-}
-
-type CardPhotoProps = { photo: Photo; sizes: string; className: string; position?: string };
-
-/** Fills its part of the card, whatever the length of the text beside it. */
-function CardPhoto({ photo, sizes, className, position = "" }: CardPhotoProps) {
-  return (
-    <div className={`relative ${className}`}>
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        fill
-        sizes={sizes}
-        className={`object-cover ${position}`}
-      />
-    </div>
   );
 }

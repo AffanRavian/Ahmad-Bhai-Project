@@ -27,3 +27,11 @@ it("drops the problem when a different appliance is chosen", () => {
   );
   expect(state).toEqual({ step: 2, applianceId: "fridge", problemId: null });
 });
+
+it("takes both answers at once without changing the step", () => {
+  const state = run(
+    { type: "chooseAppliance", id: "fridge" },
+    { type: "answer", applianceId: "ac", problemId: "leaking" },
+  );
+  expect(state).toEqual({ step: 2, applianceId: "ac", problemId: "leaking" });
+});

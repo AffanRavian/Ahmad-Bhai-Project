@@ -14,6 +14,10 @@ type Crop = {
   width: number;
   /** Size of the exported file. */
   size: [width: number, height: number];
+  /** Where the colour is the light itself: a blue sky would turn pink, a sunny room grey. */
+  keepsTint?: true;
+  /** Extra light for a photo that looks dull beside the others. 1 changes nothing. */
+  light?: number;
 };
 
 const crops: Record<string, Crop> = {
@@ -49,6 +53,59 @@ const crops: Record<string, Crop> = {
     width: 0.8,
     size: [1400, 875],
   },
+
+  // The home page. The top is cut so that the AC sits just below the header.
+  "home-living-room": {
+    from: "home-living-room",
+    left: 0,
+    top: 0.12,
+    width: 1,
+    size: [2400, 1400],
+    keepsTint: true,
+  },
+  // For phones: the AC lands in the gap between the text and the picker.
+  "home-living-room-tall": {
+    from: "home-living-room",
+    left: 0.575,
+    top: 0,
+    width: 0.4,
+    size: [960, 1600],
+    keepsTint: true,
+  },
+  "home-ac-repair": { from: "ac-ducted", left: 0, top: 0, width: 1, size: [1600, 899] },
+  "home-ac-installation": {
+    from: "home-split",
+    left: 0.08,
+    top: 0.12,
+    width: 0.39,
+    size: [930, 930],
+  },
+  "home-fridge": { from: "home-fridge", left: 0.12, top: 0, width: 0.88, size: [1400, 1050] },
+  "home-washing-machine": {
+    from: "home-washing-machine",
+    left: 0,
+    top: 0.43,
+    width: 1,
+    size: [1400, 1050],
+  },
+  "home-contracts": {
+    from: "home-contracts",
+    left: 0,
+    top: 0.04,
+    width: 1,
+    size: [1200, 1200],
+    light: 1.22,
+  },
+  // Leaves out the boot on the right.
+  "home-hands": { from: "home-hands", left: 0.13, top: 0, width: 0.55, size: [1300, 1300] },
+  "home-jeddah": {
+    from: "home-jeddah",
+    left: 0,
+    top: 0,
+    width: 1,
+    size: [2400, 1350],
+    keepsTint: true,
+  },
 };
 
 /** How far each photo moves towards neutral light: 0 changes nothing, 1 removes the whole tint. */
@@ -59,7 +116,10 @@ const BRIGHTNESS = 135;
 
 const path = (file: string) => fileURLToPath(new URL(`../${file}`, import.meta.url));
 
-async function exportPhoto(name: string, { from, left, top, width, size }: Crop) {
+async function exportPhoto(
+  name: string,
+  { from, left, top, width, size, keepsTint, light = 1 }: Crop,
+) {
   const source = path(`photos-to-add/${from}.jpg`);
   const original = await sharp(source).metadata();
   const cropWidth = Math.floor(original.width * width);
@@ -76,8 +136,8 @@ async function exportPhoto(name: string, { from, left, top, width, size }: Crop)
 
   const means = (await sharp(cropped).stats()).channels.slice(0, 3).map(({ mean }) => mean);
   const grey = means.reduce((sum, mean) => sum + mean, 0) / means.length;
-  const exposure = Math.max(1, Math.sqrt(BRIGHTNESS / grey));
-  const gains = means.map((mean) => exposure * (grey / mean) ** NEUTRAL);
+  const exposure = light * Math.max(1, Math.sqrt(BRIGHTNESS / grey));
+  const gains = means.map((mean) => exposure * (grey / mean) ** (keepsTint ? 0 : NEUTRAL));
 
   await sharp(cropped)
     .linear(gains, [0, 0, 0])

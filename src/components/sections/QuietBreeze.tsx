@@ -1,6 +1,6 @@
 import { breezeBands } from "./breeze-band-paths";
 
-/** The home hero's bands as a still, pale hint behind the top of every other page. */
+/** The logo's bands as a still, pale hint behind the top of every page except the home page. */
 export function QuietBreeze() {
   return (
     <svg

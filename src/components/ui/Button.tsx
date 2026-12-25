@@ -5,6 +5,8 @@ const variants = {
   primary: "bg-sea text-white hover:bg-sea-deep",
   whatsapp: "bg-whatsapp text-white hover:bg-whatsapp-deep",
   outline: "border border-sea bg-white text-ink hover:bg-mist",
+  /** Rare on purpose: it is the brightest thing on the page. */
+  sun: "bg-sun text-ink hover:bg-white",
   quiet: "text-ink hover:bg-white",
 };
 

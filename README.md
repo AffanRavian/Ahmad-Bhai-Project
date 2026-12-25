@@ -64,7 +64,7 @@ The site uses free stock photos, listed in [docs/PHOTO_CREDITS.md](docs/PHOTO_CR
 
 Save a photo as a `.jpg` of about 1600 pixels wide in `public/photos/`. Then edit `src/content/photos.ts`.
 
-**A photo of the technician** has two places waiting, both closed up until you fill them: beside the experience text on the home page (`technicianAtWork`, 1600 by 1200) and on the About page (`technicianPortrait`, 1200 by 1500). Fill one or both:
+**A photo of the technician** has two places. `technicianAtWork` (1600 by 1200) takes the place of the stock photo beside "15+" on the home page. `technicianPortrait` (1200 by 1500) goes on the About page, where the place stays closed up until you fill it. Fill one or both:
 
 ```ts
 export const ownPhotos: { technicianAtWork?: Photo; technicianPortrait?: Photo } = {

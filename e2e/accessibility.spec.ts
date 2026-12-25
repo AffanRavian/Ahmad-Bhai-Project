@@ -164,7 +164,9 @@ for (const width of [320, 720]) {
   });
 }
 
-test("the breeze moves only for visitors who have not asked for less motion", async ({ page }) => {
+test("the hero text moves only for visitors who have not asked for less motion", async ({
+  page,
+}) => {
   const animations = () =>
     page.evaluate(() => document.getAnimations().filter((a) => a instanceof CSSAnimation).length);
 

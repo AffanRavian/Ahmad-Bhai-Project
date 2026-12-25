@@ -19,7 +19,7 @@
   --color-breeze-1: #b5dae0;
   --color-breeze-2: #86c3cd;
   --color-breeze-3: #57a9b7;
-  /* On every page except the home hero the bands are only a hint. */
+  /* Behind the page headers the bands are only a hint. */
   --color-breeze-quiet: #dbebee;
 
   /* Barlow for headings, buttons and the phone number. Source Sans for everything else. */
@@ -50,14 +50,15 @@
   --shadow-*: initial;
   --shadow-glass: 0 1.25rem 3rem -1rem rgb(11 110 127 / 0.32);
 
-  --animate-breeze: breeze 2.6s cubic-bezier(0.3, 0.1, 0.2, 1) both;
+  /* The hero text rises into place once. Moving the photo would redraw the glass over it each frame. */
+  --animate-settle: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 
-  @keyframes breeze {
+  @keyframes settle {
     from {
-      stroke-dashoffset: 1;
+      translate: 0 1rem;
     }
     to {
-      stroke-dashoffset: 0;
+      translate: 0 0;
     }
   }
 }

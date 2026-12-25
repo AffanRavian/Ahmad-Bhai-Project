@@ -11,6 +11,8 @@ export type PickerState = {
 export type PickerAction =
   | { type: "chooseAppliance"; id: Appliance["id"] }
   | { type: "chooseProblem"; id: string }
+  /** Both answers at once, from outside the picker. The picker stays on its step. */
+  | { type: "answer"; applianceId: Appliance["id"]; problemId: string }
   | { type: "goTo"; step: PickerStep };
 
 export const initialPickerState: PickerState = { step: 1, applianceId: null, problemId: null };
@@ -26,6 +28,8 @@ export function pickerReducer(state: PickerState, action: PickerAction): PickerS
       };
     case "chooseProblem":
       return { ...state, step: 3, problemId: action.id };
+    case "answer":
+      return { ...state, applianceId: action.applianceId, problemId: action.problemId };
     case "goTo":
       return { ...state, step: action.step };
   }

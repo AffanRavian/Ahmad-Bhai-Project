@@ -59,13 +59,16 @@ test("shows the essentials on a phone without scrolling", async ({ page }) => {
 
   for (const item of [
     main.getByRole("heading", { level: 1 }),
-    main.getByText("15+ years of experience. All brands."),
     main.getByRole("heading", { name: "What needs fixing?" }),
     ...(await main.getByRole("list", { name: "What needs fixing?" }).getByRole("button").all()),
   ]) {
     const box = (await item.boundingBox())!;
     expect(box.y + box.height).toBeLessThanOrEqual(barTop);
   }
+  // The AC in the photo shows in the gap between the text and the picker.
+  const textEnd = (await main.getByText("AC blowing warm air?").boundingBox())!;
+  const picker = (await page.locator(".glass").filter({ hasText: "Step 1 of 3" }).boundingBox())!;
+  expect(picker.y - textEnd.y - textEnd.height).toBeGreaterThanOrEqual(40);
   await expect(bar.getByRole("link", { name: "Call" })).toBeInViewport({ ratio: 1 });
   await expect(bar.getByRole("link", { name: "WhatsApp" })).toBeInViewport({ ratio: 1 });
 });
@@ -79,25 +82,54 @@ test("fits a 320px window", async ({ page }) => {
   expect(overflow).toBe(0);
 });
 
-test("never shows the end of a breeze band on the home page", async ({ page }) => {
+test("the curve under the hero reaches both sides of the window", async ({ page }) => {
   await page.goto("/");
   for (const width of [320, 390, 639, 640, 768, 1023, 1024, 1280, 1440, 1920, 2560, 3840]) {
     await page.setViewportSize({ width, height: 900 });
-    const ends = await page.getByTestId("breeze").evaluateAll((bands) =>
-      bands
-        .flatMap((svg) => [...svg.querySelectorAll("path")])
-        .map((path) => {
-          const matrix = path.getScreenCTM()!;
-          const halfStroke = (parseFloat(getComputedStyle(path).strokeWidth) / 2) * matrix.a;
-          const start = path.getPointAtLength(0).matrixTransform(matrix).x + halfStroke;
-          const end =
-            path.getPointAtLength(path.getTotalLength()).matrixTransform(matrix).x - halfStroke;
-          return { start, end };
-        }),
-    );
-    for (const { start, end } of ends) {
-      expect(start, `left end at ${width}px`).toBeLessThanOrEqual(0);
-      expect(end, `right end at ${width}px`).toBeGreaterThanOrEqual(width);
-    }
+    const curve = await page
+      .getByTestId("hero-curve")
+      .locator("path")
+      .evaluate((path) => {
+        const { left, right } = path.getBoundingClientRect();
+        return { left, right };
+      });
+    expect(curve.left, `left side at ${width}px`).toBeLessThanOrEqual(0);
+    expect(curve.right, `right side at ${width}px`).toBeGreaterThanOrEqual(width);
   }
+});
+
+test("shows the facts that used to stand in the hero", async ({ page }) => {
+  await page.goto("/");
+  const facts = page.getByRole("list", { name: "About us in short" }).getByRole("listitem");
+  await expect(facts).toHaveText([
+    /15\+ years of experience/,
+    /All brands/,
+    /3 areas of Jeddah/,
+    /Call, WhatsApp or online/,
+  ]);
+});
+
+for (const [choice, problem] of [
+  ["Warm air", "Blowing warm or weak air"],
+  ["Leaking water", "Leaking water"],
+  ["Strange noise", "Making a noise"],
+  ["Won't start", "Not turning on"],
+] as const) {
+  test(`"${choice}" opens the request form with the problem filled in`, async ({ page }) => {
+    await page.goto("/");
+    const section = page.getByRole("region", { name: "What is your AC doing?" });
+    await section.getByRole("link", { name: choice }).click();
+    const request = page.getByRole("region", { name: "Request a repair" });
+    await expect(request.getByRole("heading")).toBeInViewport();
+    await expect(request.getByRole("heading")).toBeFocused();
+    await expect(request.getByLabel("Service")).toHaveValue("ac-repair");
+    await expect(request.getByLabel("What is the problem?")).toHaveValue(problem);
+  });
+}
+
+test("the whole service card is one link", async ({ page }) => {
+  await page.goto("/");
+  const card = page.getByRole("article").filter({ hasText: "Fridge repair" });
+  await card.getByRole("img").click({ position: { x: 20, y: 20 }, force: true });
+  await expect(page).toHaveURL(/\/services\/fridge-repair$/);
 });
